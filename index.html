@@ -35,7 +35,7 @@
       --radius-md: 14px;
       --radius-lg: 20px;
       --font-body: 15px;
-      --font-cue: 15px;
+      --font-cue: 15.5px;
       --font-my: 24px;
     }
 
@@ -66,21 +66,9 @@
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
-    html[data-font="sm"] {
-      --font-body: 13.5px;
-      --font-cue: 13.5px;
-      --font-my: 19px;
-    }
-    html[data-font="md"] {
-      --font-body: 15px;
-      --font-cue: 15.5px;
-      --font-my: 24px;
-    }
-    html[data-font="lg"] {
-      --font-body: 17.5px;
-      --font-cue: 18px;
-      --font-my: 30px;
-    }
+    html[data-font="sm"] { --font-body: 13.5px; --font-cue: 13.5px; --font-my: 19px; }
+    html[data-font="md"] { --font-body: 15px;   --font-cue: 15.5px; --font-my: 24px; }
+    html[data-font="lg"] { --font-body: 17.5px; --font-cue: 18px;   --font-my: 30px; }
 
     * { box-sizing: border-box; }
     html, body {
@@ -88,7 +76,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
       font-size: var(--font-body);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -96,10 +84,7 @@
       overflow-x: hidden;
     }
 
-    button, select, input, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
+    button, select, input, textarea { font-family: inherit; color: inherit; }
 
     button {
       cursor: pointer;
@@ -110,52 +95,25 @@
       padding: 8px 12px;
       font-size: 13px;
       font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease, opacity 0.12s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       min-height: 36px;
+      touch-action: manipulation;
     }
     button:hover:not(:disabled) { border-color: var(--border-strong); }
     button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .btn-accent {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: transparent;
-      font-weight: 800;
-    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 800; }
     .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: transparent;
-      font-weight: 700;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: transparent; font-weight: 700; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #ffffff;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .btn-soft {
-      background: var(--bg-elev);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-pill {
-      border-radius: 999px;
-      padding: 4px 11px;
-      min-height: 28px;
-      font-size: 12px;
-    }
+    .btn-danger { background: var(--danger); color: #ffffff; border-color: transparent; font-weight: 700; }
+    .btn-soft { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .btn-pill { border-radius: 999px; padding: 4px 11px; min-height: 30px; font-size: 12px; }
 
     select, input[type="text"], textarea {
       background: var(--bg-input);
@@ -171,12 +129,7 @@
       box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
     }
 
-    /* Layout */
-    .app-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 
     .topbar {
       position: sticky;
@@ -186,54 +139,19 @@
       border-bottom: 1px solid var(--border);
       padding: 10px 12px;
     }
-    .topbar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .topbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #f59e0b, #4f46e5);
-      color: #fff;
-      font-weight: 900;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      color: #fff; font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-title {
-      font-weight: 800;
-      font-size: 15px;
-      line-height: 1.2;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
 
-    .util-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .util-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .seg-group {
       display: inline-flex;
@@ -252,47 +170,20 @@
       font-size: 12px;
       border-radius: 8px;
     }
-    .seg-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 800;
-    }
-    .seg-btn.active-primary {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-    }
+    .seg-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+    .seg-btn.active-primary { background: var(--primary); color: #fff; font-weight: 700; }
 
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .nav-tab {
-      padding: 9px 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
+      padding: 9px 6px; font-size: 12.5px; font-weight: 700;
+      border-radius: var(--radius-sm); background: var(--bg-subtle);
+      color: var(--text-muted); border: 1px solid var(--border); white-space: nowrap;
     }
-    .nav-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: transparent;
-    }
+    .nav-tab.active { background: var(--primary); color: #fff; border-color: transparent; }
 
     .main {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px 12px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
+      max-width: 980px; width: 100%; margin: 0 auto;
+      padding: 14px 12px 52px; display: flex; flex-direction: column; gap: 14px; flex: 1;
     }
 
     .card {
@@ -302,383 +193,161 @@
       padding: 14px;
       box-shadow: var(--shadow);
     }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .section-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .section-label { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.03em; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .role-chip {
-      border-radius: 999px;
-      padding: 5px 11px;
-      min-height: 30px;
-      font-size: 12.5px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 11px; min-height: 32px; font-size: 12.5px;
+      background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border);
     }
-    .role-chip.selected {
-      color: var(--text);
-      font-weight: 800;
-      box-shadow: 0 0 0 2px var(--accent);
-    }
-    .role-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .role-chip.selected { color: var(--text); font-weight: 800; box-shadow: 0 0 0 2px var(--accent); }
+    .role-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .role-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 800;
       border: 1px solid transparent;
     }
 
     /* Slideshow */
-    .slide-card {
-      padding: 0;
-      overflow: hidden;
-    }
+    .slide-card { padding: 0; overflow: hidden; }
     .slide-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 12px 16px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
     }
     .page-badge {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 900;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 8px;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 8px;
     }
     .consec-badge {
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      border: 1px solid var(--primary);
-      font-weight: 800;
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary-text);
+      border: 1px solid var(--primary); font-weight: 800; font-size: 11.5px;
+      padding: 3px 9px; border-radius: 999px;
     }
-    .gauge-track {
-      height: 5px;
-      width: 100%;
-      background: var(--bg-subtle);
-      overflow: hidden;
+    .gauge-track { position: relative; height: 7px; width: 100%; background: var(--bg-subtle); overflow: hidden; }
+    .gauge-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--primary)); transition: width 0.08s linear; }
+    .gauge-marker {
+      position: absolute; top: 0; bottom: 0; width: 3px;
+      background: #ffffff; box-shadow: 0 0 6px rgba(244, 63, 94, 0.9);
+      z-index: 2; pointer-events: none;
     }
-    .gauge-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--primary));
-      transition: width 0.1s linear;
-    }
-    .slide-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .slide-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .cue-box {
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      font-size: var(--font-cue);
+      border-radius: var(--radius-md); padding: 12px 14px;
+      border: 1px solid var(--border); background: var(--bg-subtle); font-size: var(--font-cue);
     }
-    .cue-box.prev2 {
-      opacity: 0.72;
-    }
+    .cue-box.prev2 { opacity: 0.72; }
     .dir-box {
-      border-left: 3px solid var(--accent);
-      background: var(--bg-subtle);
-      padding: 8px 12px;
-      border-radius: 0 10px 10px 0;
-      font-style: italic;
-      color: var(--text-muted);
-      font-size: 13.5px;
+      border-left: 3px solid var(--accent); background: var(--bg-subtle);
+      padding: 8px 12px; border-radius: 0 10px 10px 0;
+      font-style: italic; color: var(--text-muted); font-size: 13.5px;
     }
     .my-line-box {
-      border: 2px solid var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 20px 16px;
+      border: 2px solid var(--accent); border-radius: var(--radius-lg);
+      padding: 20px 16px; min-height: 176px;
+      display: flex; flex-direction: column; justify-content: space-between;
       background: linear-gradient(135deg, var(--bg-card), var(--bg-subtle));
       cursor: pointer;
     }
-    .my-line-text {
-      font-size: var(--font-my);
-      font-weight: 800;
-      line-height: 1.5;
-      white-space: pre-line;
-      word-break: keep-all;
-      transition: filter 0.22s ease;
+    .my-line-text { font-size: var(--font-my); font-weight: 800; line-height: 1.5; white-space: pre-line; word-break: keep-all; }
+    .hidden-line-mask {
+      min-height: 102px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-md);
+      background: var(--bg-elev); padding: 18px 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 6px; user-select: none;
     }
-    .blurred {
-      filter: blur(11px);
-      user-select: none;
-    }
-    .inline-dir {
-      font-style: italic;
-      font-weight: 400;
-      font-size: 0.8em;
-      color: var(--text-muted);
-      margin: 0 3px;
-    }
+    .hidden-line-icon { font-size: 26px; line-height: 1; }
+    .hidden-line-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .hidden-line-sub { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .inline-dir { font-style: italic; font-weight: 400; font-size: 0.8em; color: var(--text-muted); margin: 0 3px; }
 
-    .progress-track {
-      height: 8px;
-      width: 100%;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
+    .progress-track { height: 8px; width: 100%; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
 
-    .controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .controls-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .controls-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     /* Page Script View */
-    .page-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .page-nav-btn {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .full-width-btn {
-      width: 100%;
-      padding: 12px;
-      font-size: 14.5px;
-      font-weight: 800;
-      border-radius: var(--radius-md);
-    }
-    .script-line {
-      padding: 4px 0;
-      word-break: keep-all;
-    }
-    .script-dir {
-      font-style: italic;
-      color: var(--text-muted);
-      font-size: 0.92em;
-      padding: 4px 0;
-    }
+    .page-nav { display: flex; align-items: center; gap: 6px; }
+    .page-nav-btn { width: 36px; height: 36px; padding: 0; font-size: 18px; font-weight: 800; }
+    .full-width-btn { width: 100%; padding: 12px; font-size: 14.5px; font-weight: 800; border-radius: var(--radius-md); }
+    .script-line { padding: 4px 0; word-break: keep-all; }
+    .script-dir { font-style: italic; color: var(--text-muted); font-size: 0.92em; padding: 4px 0; }
     .my-script-card {
-      border-radius: var(--radius-md);
-      padding: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: var(--radius-md); padding: 12px;
+      border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .my-script-card.passed {
-      border-color: var(--success);
-      background: var(--success-soft);
-    }
-    .answer-box {
-      border-left: 3px solid var(--accent);
-      padding-left: 10px;
-      font-weight: 700;
-      white-space: pre-line;
-    }
-    .write-row {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .write-row textarea {
-      flex: 1;
-      min-height: 56px;
-      resize: vertical;
-    }
+    .my-script-card.passed { border-color: var(--success); background: var(--success-soft); }
+    .answer-box { border-left: 3px solid var(--accent); padding-left: 10px; font-weight: 700; white-space: pre-line; }
+    .write-row { display: flex; gap: 8px; align-items: stretch; }
+    .write-row textarea { flex: 1; min-height: 58px; resize: vertical; }
     .grade-feedback {
-      font-size: 12.5px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border: 1px solid var(--danger);
+      font-size: 12.5px; padding: 8px 10px; border-radius: var(--radius-sm);
+      background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--danger);
     }
     .pass-badge {
-      background: var(--success-soft);
-      color: var(--success-text);
-      border: 1px solid var(--success);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
+      background: var(--success-soft); color: var(--success-text); border: 1px solid var(--success);
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
     }
     .fail-badge {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border: 1px solid var(--danger);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
+      background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--danger);
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
     }
 
     /* Full Script */
     .full-page-header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 12px 0 8px;
+      position: sticky; top: 0; z-index: 5;
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px;
     }
     .full-mine {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      margin: 4px 0;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-sm); padding: 8px 10px; margin: 4px 0;
     }
 
-    /* Modal & Toast */
+    /* Modal & Drawer & Toast */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.68);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.68);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-box {
-      width: 100%;
-      max-width: 640px;
-      max-height: 85vh;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      width: 100%; max-width: 640px; max-height: 85vh;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow);
     }
     .modal-head {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 800;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-weight: 800;
     }
-    .modal-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+    .search-item {
+      text-align: left; width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
     }
+    .search-item:hover { border-color: var(--accent); }
 
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 70;
-      background: #1e293b;
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-      max-width: 92vw;
-      text-align: center;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 70; background: #1e293b; color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5); padding: 10px 16px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: var(--shadow); max-width: 92vw; text-align: center;
+      pointer-events: none;
     }
-
-    .loading-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
-    }
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 4px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
     .error-box {
-      max-width: 480px;
-      margin: 40px auto;
-      padding: 20px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--danger);
-      background: var(--bg-card);
-      text-align: left;
+      max-width: 480px; margin: 40px auto; padding: 20px;
+      border-radius: var(--radius-lg); border: 1px solid var(--danger); background: var(--bg-card);
     }
 
     .muted { color: var(--text-muted); }
     .small { font-size: 12px; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
 
     @media (max-width: 600px) {
       .nav-tab { font-size: 11.5px; padding: 8px 4px; }
@@ -689,16 +358,11 @@
   </style>
 </head>
 <body>
-  <div id="root">
-    <div class="loading-screen">
-      <div class="spinner"></div>
-      <div style="font-weight:800;font-size:16px;">대본 리허설 스튜디오 불러오는 중...</div>
-      <div class="muted small">《12인의 성난 사람들》 전체 대본(2쪽~58쪽)을 준비하고 있습니다.</div>
-    </div>
-  </div>
+  <div id="app"></div>
+  <div id="toast-root"></div>
 
-  <!-- 안전한 원문 대본 저장소 (JS 문법 오류 원천 차단) -->
-  <script type="text/plain" id="raw-script-source">ㅑ극단 \<공연명가\> 열여섯번째 작품
+  <!-- 《12인의 성난 사람들(극단 공연명가 수정본)》 2쪽~58쪽 전체 원문 무손실 탑재 -->
+  <script type="text/plain" id="default-script">ㅑ극단 \<공연명가\> 열여섯번째 작품
 열 두 명의 성난 사람들 
 12 Angry Men
 작가 레지날드 로즈 Reginald Rose (1920-2002)作
@@ -1871,1492 +1535,1556 @@
 *배심원장과 다른 배심원들 상의, 소지품 등을 챙겨서 8번 배심원과 3번 배심원만 남겨두고 퇴장. 3번 배심원 자리에 남겨져 있다. 8번 배심원 자기 상의를 입고 3번 배심원의 상의를 갖다 준다. 3번 배심원 일어난다. 8번 배심원 그의 상의를 입혀준다. 3번 배심원 나간다. 8번 배심원 따라 나간다. 그러나 나가기 전에 잠깐 문가에 멈춰서서 빈 배심원실을 둘러본다. 칼은 그대로 테이블에 꽂혀있다. 8번 배심원 퇴장, 비가 그친다.*</script>
 
   <script>
-    // =========================================================================
-    // 0. 전역 에러 가드 (검은 화면 원천 차단)
-    // =========================================================================
-    function showFatalError(title, detail) {
-      var root = document.getElementById('root');
-      if (!root) return;
-      root.innerHTML =
-        '<div class="error-box">' +
-        '<h3 style="margin:0 0 8px;color:#f43f5e;">' + title + '</h3>' +
-        '<p style="font-size:13px;color:#94a3b8;white-space:pre-wrap;word-break:break-word;">' + detail + '</p>' +
-        '<button onclick="location.reload()" style="margin-top:12px;background:#f59e0b;color:#0f172a;border:none;padding:8px 16px;border-radius:10px;font-weight:800;">새로고침</button>' +
-        '</div>';
-    }
-    window.onerror = function (msg, src, line, col) {
-      showFatalError('실행 중 오류가 발생했습니다', msg + ' (Line ' + line + ':' + col + ')');
-      return false;
-    };
-    window.onunhandledrejection = function (ev) {
-      showFatalError('비동기 오류가 발생했습니다', String(ev && ev.reason ? ev.reason : '알 수 없는 오류'));
-    };
+    (function () {
+      'use strict';
 
-    // =========================================================================
-    // 1. 안전한 스토리지 및 CDN 로더 (cdnjs -> unpkg -> jsdelivr 폴백)
-    // =========================================================================
-    function safeGetStorage(key, fallback) {
-      try {
-        var raw = window.localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
+      // =========================================================================
+      // 1. 인라인 에러 가드 및 안전한 스토리지 래퍼
+      // =========================================================================
+      function showFatalError(title, detail) {
+        var el = document.getElementById('app');
+        if (!el) return;
+        el.innerHTML =
+          '<div class="error-box">' +
+          '<h3 style="margin:0 0 8px;color:var(--danger);">' + escHtml(title) + '</h3>' +
+          '<p class="muted small" style="white-space:pre-wrap;word-break:break-word;">' + escHtml(detail) + '</p>' +
+          '<button class="btn-accent" onclick="location.reload()">새로고침</button>' +
+          '</div>';
       }
-    }
-    function safeSetStorage(key, val) {
-      try {
-        window.localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
-    }
-
-    function loadScript(url) {
-      return new Promise(function (resolve, reject) {
-        var s = document.createElement('script');
-        s.src = url;
-        s.crossOrigin = 'anonymous';
-        s.onload = resolve;
-        s.onerror = function () { reject(new Error('로드 실패: ' + url)); };
-        document.head.appendChild(s);
-      });
-    }
-
-    function loadWithFallback(urls) {
-      var idx = 0;
-      function next() {
-        if (idx >= urls.length) return Promise.reject(new Error('모든 CDN 로드에 실패했습니다. 네트워크 연결을 확인해 주세요.'));
-        var url = urls[idx++];
-        return loadScript(url).catch(next);
-      }
-      return next();
-    }
-
-    function bootReactAndMount() {
-      var reactUrls = [
-        'https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js',
-        'https://unpkg.com/react@18.2.0/umd/react.production.min.js',
-        'https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js'
-      ];
-      var reactDomUrls = [
-        'https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js',
-        'https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js',
-        'https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js'
-      ];
-
-      var p = window.React ? Promise.resolve() : loadWithFallback(reactUrls);
-      p.then(function () {
-        return window.ReactDOM ? Promise.resolve() : loadWithFallback(reactDomUrls);
-      }).then(function () {
-        mountApp();
-      }).catch(function (err) {
-        showFatalError('React 라이브러리 로드 실패', String(err && err.message ? err.message : err));
-      });
-    }
-
-    // =========================================================================
-    // 2. 대본 파싱, 채점, URL 공유 유틸리티 (순수 ES6)
-    // =========================================================================
-    var STORAGE_RECORDS = 'rehearsal_12angry_records_v2';
-    var DUAL_PRESETS = [
-      { id: '3-4', label: '3번 + 4번 배심원', roles: ['3번 배심원', '4번 배심원'] },
-      { id: '9-11', label: '9번 + 11번 배심원', roles: ['9번 배심원', '11번 배심원'] },
-      { id: '2-7', label: '2번 + 7번 배심원', roles: ['2번 배심원', '7번 배심원'] }
-    ];
-    var SPEED_PROFILES = {
-      slow: { label: '천천히', base: 3.5, perChar: 0.14, max: 28 },
-      medium: { label: '중간', base: 2.2, perChar: 0.085, max: 20 },
-      fast: { label: '빠르게', base: 1.3, perChar: 0.045, max: 14 }
-    };
-    var ROLE_PALETTE = {
-      '배심원장': '#f59e0b',
-      '2번 배심원': '#10b981',
-      '3번 배심원': '#f43f5e',
-      '4번 배심원': '#6366f1',
-      '5번 배심원': '#14b8a6',
-      '6번 배심원': '#0ea5e9',
-      '7번 배심원': '#f97316',
-      '8번 배심원': '#8b5cf6',
-      '9번 배심원': '#06b6d4',
-      '10번 배심원': '#ef4444',
-      '11번 배심원': '#d946ef',
-      '12번 배심원': '#84cc16',
-      '재판장의 목소리': '#64748b',
-      '경비': '#78716c'
-    };
-
-    function getRoleHex(role) {
-      if (ROLE_PALETTE[role]) return ROLE_PALETTE[role];
-      var colors = ['#3b82f6', '#ec4899', '#eab308', '#22c55e'];
-      var h = 0;
-      for (var i = 0; i < role.length; i++) h = role.charCodeAt(i) + ((h << 5) - h);
-      return colors[Math.abs(h) % colors.length];
-    }
-
-    function roleBadgeStyle(role) {
-      var hex = getRoleHex(role);
-      return {
-        backgroundColor: hex + '24',
-        color: hex,
-        borderColor: hex + '66'
+      window.onerror = function (msg, src, line, col) {
+        showFatalError('실행 오류가 발생했습니다', msg + ' (Line ' + line + ':' + col + ')');
+        return false;
       };
-    }
 
-    function cleanEscapes(str) {
-      return str
-        .replace(/\\([!~<>\\*_\[\]()])/g, '$1')
-        .replace(/^ㅑ/, '')
-        .replace(/\s+$/g, '');
-    }
-
-    function normalizeSingleSpeaker(s) {
-      var t = s.trim();
-      var m = t.match(/^(\d+)\s*번?\s*(?:배심원)?$/);
-      if (m) return m[1] + '번 배심원';
-      if (t === '배심원장') return '배심원장';
-      if (t === '경비') return '경비';
-      if (t === '재판장의 목소리') return '재판장의 목소리';
-      return t;
-    }
-
-    function normalizeSpeakerName(raw) {
-      var s = raw.trim();
-      if (s.indexOf(',') !== -1) {
-        var parts = s.split(',').map(function (p) { return p.trim(); }).filter(Boolean);
-        var hasJuror = /배심원/.test(s);
-        var speakers = parts.map(function (p) {
-          var nm = p.match(/^(\d+)\s*번?(?:\s*배심원)?$/);
-          if (nm && hasJuror) return nm[1] + '번 배심원';
-          return normalizeSingleSpeaker(p);
-        });
-        return { speakers: speakers, speakerLabel: s.replace(/\s+/g, ' ') };
+      var STORAGE_RECORDS = 'rehearsal_12angry_records_v3';
+      function safeGetStorage(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
       }
-      var single = normalizeSingleSpeaker(s);
-      return { speakers: [single], speakerLabel: single };
-    }
-
-    function getSpokenText(text) {
-      return text
-        .replace(/\*?\s*\([^)]*\)\s*\*?/g, ' ')
-        .replace(/\*[^*]*\*/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function normalizeForCompare(str) {
-      return getSpokenText(str)
-        .toLowerCase()
-        .replace(/[\s.,?!'"“”‘’~…·\-()\[\]{}:;/\\`@#$%^&*+=|<>]/g, '');
-    }
-
-    function calcMatchRate(targetRaw, userInput) {
-      var a = normalizeForCompare(targetRaw);
-      var b = normalizeForCompare(userInput);
-      if (!a && !b) return 100;
-      if (!a || !b) return 0;
-      var m = a.length, n = b.length;
-      var prev = [];
-      for (var j = 0; j <= n; j++) prev[j] = j;
-      var curr = new Array(n + 1);
-      for (var i = 1; i <= m; i++) {
-        curr[0] = i;
-        for (var k = 1; k <= n; k++) {
-          var cost = a[i - 1] === b[k - 1] ? 0 : 1;
-          curr[k] = Math.min(prev[k] + 1, curr[k - 1] + 1, prev[k - 1] + cost);
-        }
-        var tmp = prev; prev = curr; curr = tmp;
-      }
-      return Math.max(0, Math.round((1 - prev[n] / Math.max(m, n)) * 100));
-    }
-
-    function parseScript(rawText) {
-      var lines = rawText.replace(/\r\n/g, '\n').split('\n');
-      var items = [];
-      var currentPage = null;
-      var started = false;
-      var lastDialogue = null;
-      var lastSpeakerInfo = null;
-      var lastWasDirection = false;
-      var idCounter = 1;
-
-      var hasPageMarkers = lines.some(function (l) { return /^\s*(\d+)\s*쪽\s*$/.test(l.trim()); });
-      if (!hasPageMarkers) {
-        started = true;
-        currentPage = 1;
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
-      for (var i = 0; i < lines.length; i++) {
-        var cleaned = cleanEscapes(lines[i]).trim();
-        if (!cleaned) continue;
+      // =========================================================================
+      // 2. 상수 및 배역 색상
+      // =========================================================================
+      var DEFAULT_SCRIPT = (document.getElementById('default-script') || {}).textContent || '';
 
-        var pageMatch = cleaned.match(/^(\d+)\s*쪽$/);
-        if (pageMatch) {
-          currentPage = parseInt(pageMatch[1], 10);
-          started = true;
-          continue;
-        }
-        if (!started) continue;
-        if (/^[`'"]?\d{1,2}$/.test(cleaned)) continue;
+      var DUAL_PRESETS = [
+        { id: '3-4', label: '3번 + 4번 배심원', roles: ['3번 배심원', '4번 배심원'] },
+        { id: '9-11', label: '9번 + 11번 배심원', roles: ['9번 배심원', '11번 배심원'] },
+        { id: '2-7', label: '2번 + 7번 배심원', roles: ['2번 배심원', '7번 배심원'] }
+      ];
 
-        // 16쪽 특수 케이스: 닫히지 않은 지문 뒤 별표로 시작하는 4번 배심원 대사
-        if (cleaned.charAt(0) === '*' && cleaned.slice(1).indexOf('*') === -1 && cleaned.indexOf('*(') !== 0 && lastWasDirection) {
-          var afterStar = cleaned.slice(1).trim();
-          if (lastSpeakerInfo && afterStar.length > 0) {
-            var dlgSpecial = {
-              id: idCounter++,
-              type: 'dialogue',
-              page: currentPage,
-              speakers: lastSpeakerInfo.speakers.slice(),
-              speakerLabel: lastSpeakerInfo.speakerLabel,
-              text: afterStar
-            };
-            items.push(dlgSpecial);
-            lastDialogue = dlgSpecial;
-            lastWasDirection = false;
-            continue;
+      var SPEED_PROFILES = {
+        slow:   { label: '천천히', base: 4.8, perChar: 0.24, cuePerChar: 0.035, cueMax: 3.0, min: 6.5, max: 50 },
+        medium: { label: '중간',   base: 3.5, perChar: 0.16, cuePerChar: 0.025, cueMax: 2.2, min: 5.0, max: 38 },
+        fast:   { label: '빠르게', base: 2.4, perChar: 0.10, cuePerChar: 0.015, cueMax: 1.5, min: 3.5, max: 26 }
+      };
+
+      var REVEAL_OPTIONS = [
+        { k: '80', l: '늦게 (80% · 기본)' },
+        { k: '90', l: '아주 늦게 (90%)' },
+        { k: 'manual', l: '수동만' }
+      ];
+
+      var ROLE_PALETTE = {
+        '배심원장': '#f59e0b',
+        '2번 배심원': '#10b981',
+        '3번 배심원': '#f43f5e',
+        '4번 배심원': '#6366f1',
+        '5번 배심원': '#14b8a6',
+        '6번 배심원': '#0ea5e9',
+        '7번 배심원': '#f97316',
+        '8번 배심원': '#8b5cf6',
+        '9번 배심원': '#06b6d4',
+        '10번 배심원': '#ef4444',
+        '11번 배심원': '#d946ef',
+        '12번 배심원': '#84cc16',
+        '재판장의 목소리': '#64748b',
+        '경비': '#78716c'
+      };
+
+      function getRoleHex(role) {
+        if (ROLE_PALETTE[role]) return ROLE_PALETTE[role];
+        var colors = ['#3b82f6', '#ec4899', '#eab308', '#22c55e'];
+        var h = 0;
+        for (var i = 0; i < role.length; i++) h = role.charCodeAt(i) + ((h << 5) - h);
+        return colors[Math.abs(h) % colors.length];
+      }
+
+      function roleBadgeHtml(role, prefix) {
+        var hex = getRoleHex(role);
+        return '<span class="role-badge" style="background:' + hex + '24;color:' + hex + ';border-color:' + hex + '66;">' +
+          (prefix ? prefix + ' ' : '') + escHtml(role) + '</span>';
+      }
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDialogueHtml(text) {
+        var parts = String(text || '').split(/(\*?\s*\([^)]+\)\s*\*?)/g);
+        var out = '';
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          if (!p) continue;
+          if (/^\*?\s*\([^)]+\)\s*\*?$/.test(p)) {
+            out += '<span class="inline-dir">' + escHtml(p.replace(/\*/g, '').trim()) + '</span>';
+          } else {
+            out += escHtml(p.replace(/\*/g, ''));
           }
         }
+        return out;
+      }
 
-        // 지문 판별 (별표로 감싸진 지문은 내부에 콜론이 있어도 지문으로 처리)
-        var isStarWrapped =
-          (cleaned.charAt(0) === '*' && cleaned.charAt(cleaned.length - 1) === '*' && cleaned.length > 2 && cleaned.slice(1, -1).indexOf('*') === -1) ||
-          (cleaned.indexOf('(*') === 0 && (cleaned.slice(-2) === '*)' || cleaned.slice(-2) === ')*')) ||
-          (/^예\*.*\*$/.test(cleaned));
-        var isUnclosedStarStart = cleaned.charAt(0) === '*' && cleaned.slice(1).indexOf('*') === -1 && cleaned.indexOf('*(') !== 0 && !lastWasDirection;
-        var isStarContEnd = cleaned.charAt(0) !== '*' && cleaned.charAt(cleaned.length - 1) === '*' && cleaned.indexOf(':') === -1 && lastWasDirection;
+      // =========================================================================
+      // 3. 정밀 대본 파싱 엔진 (단일 O(N) 패스, 10ms 이내)
+      // =========================================================================
+      function cleanEscapes(str) {
+        return str
+          .replace(/\\([!~<>\\*_\[\]()])/g, '$1')
+          .replace(/^ㅑ/, '')
+          .replace(/\s+$/g, '');
+      }
 
-        if (isStarWrapped || isUnclosedStarStart || isStarContEnd) {
-          var dirText = cleaned.indexOf('예*') === 0
-            ? cleaned.replace(/\*/g, '').trim()
-            : cleaned.replace(/^\(\*/, '(').replace(/\*\)$/, ')').replace(/^\*|\*$/g, '').trim();
-          items.push({ id: idCounter++, type: 'direction', page: currentPage, text: dirText });
-          lastWasDirection = true;
-          continue;
+      function normalizeSingleSpeaker(s) {
+        var t = s.trim();
+        var m = t.match(/^(\d+)\s*번?\s*(?:배심원)?$/);
+        if (m) return m[1] + '번 배심원';
+        if (t === '배심원장') return '배심원장';
+        if (t === '경비') return '경비';
+        if (t === '재판장의 목소리') return '재판장의 목소리';
+        return t;
+      }
+
+      function normalizeSpeakerName(raw) {
+        var s = raw.trim();
+        if (s.indexOf(',') !== -1) {
+          var parts = s.split(',').map(function (p) { return p.trim(); }).filter(Boolean);
+          var hasJuror = /배심원/.test(s);
+          var speakers = parts.map(function (p) {
+            var nm = p.match(/^(\d+)\s*번?(?:\s*배심원)?$/);
+            if (nm && hasJuror) return nm[1] + '번 배심원';
+            return normalizeSingleSpeaker(p);
+          });
+          return { speakers: speakers, speakerLabel: s.replace(/\s+/g, ' ') };
+        }
+        var single = normalizeSingleSpeaker(s);
+        return { speakers: [single], speakerLabel: single };
+      }
+
+      function getSpokenText(text) {
+        return String(text || '')
+          .replace(/\*?\s*\([^)]*\)\s*\*?/g, ' ')
+          .replace(/\*[^*]*\*/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function normalizeForCompare(str) {
+        return getSpokenText(str)
+          .toLowerCase()
+          .replace(/[\s.,?!'"“”‘’~…·\-()\[\]{}:;/\\`@#$%^&*+=|<>]/g, '');
+      }
+
+      function calcMatchRate(targetRaw, userInput) {
+        var a = normalizeForCompare(targetRaw);
+        var b = normalizeForCompare(userInput);
+        if (!a && !b) return 100;
+        if (!a || !b) return 0;
+        var m = a.length, n = b.length;
+        var prev = new Array(n + 1);
+        var curr = new Array(n + 1);
+        for (var j = 0; j <= n; j++) prev[j] = j;
+        for (var i = 1; i <= m; i++) {
+          curr[0] = i;
+          for (var k = 1; k <= n; k++) {
+            var cost = a[i - 1] === b[k - 1] ? 0 : 1;
+            curr[k] = Math.min(prev[k] + 1, curr[k - 1] + 1, prev[k - 1] + cost);
+          }
+          var tmp = prev; prev = curr; curr = tmp;
+        }
+        return Math.max(0, Math.round((1 - prev[n] / Math.max(m, n)) * 100));
+      }
+
+      function parseScript(rawText) {
+        var lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+        var items = [];
+        var currentPage = null;
+        var started = false;
+        var lastDialogue = null;
+        var lastSpeakerInfo = null;
+        var lastWasDirection = false;
+        var idCounter = 1;
+
+        var hasPageMarkers = lines.some(function (l) { return /^\s*(\d+)\s*쪽\s*$/.test(l.trim()); });
+        if (!hasPageMarkers) {
+          started = true;
+          currentPage = 1;
         }
 
-        // 49쪽 "12번 배심원 잠시 망설인다..." 지문 처리
-        if (/^(\d+번\s*배심원|배심원장)\s+[^:]+$/.test(cleaned)) {
-          var nextLine = i + 1 < lines.length ? cleanEscapes(lines[i + 1]).trim() : '';
-          var spPrefix = cleaned.match(/^(\d+번\s*배심원|배심원장)/)[1];
-          if (nextLine.indexOf(spPrefix) === 0 && nextLine.indexOf(':') !== -1) {
-            items.push({ id: idCounter++, type: 'direction', page: currentPage, text: cleaned });
+        for (var i = 0; i < lines.length; i++) {
+          var cleaned = cleanEscapes(lines[i]).trim();
+          if (!cleaned) continue;
+
+          var pageMatch = cleaned.match(/^(\d+)\s*쪽$/);
+          if (pageMatch) {
+            currentPage = parseInt(pageMatch[1], 10);
+            started = true;
+            continue;
+          }
+          if (!started) continue;
+          // 원문 오탈자 제거 (`1 등)
+          if (/^[`'"]?\d{1,2}$/.test(cleaned)) continue;
+
+          // 16쪽 특수 케이스: 닫히지 않은 지문 뒤 별표로 시작하는 4번 배심원 대사
+          if (cleaned.charAt(0) === '*' && cleaned.slice(1).indexOf('*') === -1 && cleaned.indexOf('*(') !== 0 && lastWasDirection) {
+            var afterStar = cleaned.slice(1).trim();
+            if (lastSpeakerInfo && afterStar.length > 0) {
+              var dlgSpecial = {
+                id: idCounter++,
+                type: 'dialogue',
+                page: currentPage,
+                speakers: lastSpeakerInfo.speakers.slice(),
+                speakerLabel: lastSpeakerInfo.speakerLabel,
+                text: afterStar
+              };
+              items.push(dlgSpecial);
+              lastDialogue = dlgSpecial;
+              lastWasDirection = false;
+              continue;
+            }
+          }
+
+          // 별표 지문 판별 (내부에 콜론이 있어도 지문으로 처리)
+          var isStarWrapped =
+            (cleaned.charAt(0) === '*' && cleaned.charAt(cleaned.length - 1) === '*' && cleaned.length > 2 && cleaned.slice(1, -1).indexOf('*') === -1) ||
+            (cleaned.indexOf('(*') === 0 && (cleaned.slice(-2) === '*)' || cleaned.slice(-2) === ')*')) ||
+            (/^예\*.*\*$/.test(cleaned));
+          var isUnclosedStarStart = cleaned.charAt(0) === '*' && cleaned.slice(1).indexOf('*') === -1 && cleaned.indexOf('*(') !== 0 && !lastWasDirection;
+          var isStarContEnd = cleaned.charAt(0) !== '*' && cleaned.charAt(cleaned.length - 1) === '*' && cleaned.indexOf(':') === -1 && lastWasDirection;
+
+          if (isStarWrapped || isUnclosedStarStart || isStarContEnd) {
+            var dirText = cleaned.indexOf('예*') === 0
+              ? cleaned.replace(/\*/g, '').trim()
+              : cleaned.replace(/^\(\*/, '(').replace(/\*\)$/, ')').replace(/^\*|\*$/g, '').trim();
+            items.push({ id: idCounter++, type: 'direction', page: currentPage, text: dirText });
             lastWasDirection = true;
             continue;
           }
-        }
 
-        // 화자 : 대사
-        var colonMatch = cleaned.match(/^([^:*()\n]{1,22}?)\s*:\s*(.*)$/);
-        if (colonMatch) {
-          var rawSp = colonMatch[1].trim();
-          var lineText = colonMatch[2].trim();
-          if (rawSp.length > 0 && !/[.?!]/.test(rawSp)) {
-            var spInfo = normalizeSpeakerName(rawSp);
-            var dlg = {
+          // 49쪽 "12번 배심원 잠시 망설인다. 혼란 속에서 정직하려고 애쓰며" 지문 분류
+          if (/^(\d+번\s*배심원|배심원장)\s+[^:]+$/.test(cleaned)) {
+            var nextLine = i + 1 < lines.length ? cleanEscapes(lines[i + 1]).trim() : '';
+            var spPrefix = cleaned.match(/^(\d+번\s*배심원|배심원장)/)[1];
+            if (nextLine.indexOf(spPrefix) === 0 && nextLine.indexOf(':') !== -1) {
+              items.push({ id: idCounter++, type: 'direction', page: currentPage, text: cleaned });
+              lastWasDirection = true;
+              continue;
+            }
+          }
+
+          // 화자 : 대사
+          var colonMatch = cleaned.match(/^([^:*()\n]{1,22}?)\s*:\s*(.*)$/);
+          if (colonMatch) {
+            var rawSp = colonMatch[1].trim();
+            var lineText = colonMatch[2].trim();
+            // 47쪽 오탈자 "2번 배심원 : ss" 정리
+            if (lineText === 'ss') continue;
+            if (rawSp.length > 0 && !/[.?!]/.test(rawSp)) {
+              var spInfo = normalizeSpeakerName(rawSp);
+              var dlg = {
+                id: idCounter++,
+                type: 'dialogue',
+                page: currentPage,
+                speakers: spInfo.speakers,
+                speakerLabel: spInfo.speakerLabel,
+                text: lineText
+              };
+              items.push(dlg);
+              lastDialogue = dlg;
+              lastSpeakerInfo = spInfo;
+              lastWasDirection = false;
+              continue;
+            }
+          }
+
+          // 콜론 누락 예외 (예: 26쪽 "3번 배심원 그걸 알아서 뭐하시게.")
+          var noColon = cleaned.match(/^(\d+번\s*배심원|배심원장|재판장의\s*목소리|경비)\s+(.+)$/);
+          if (noColon) {
+            var spInfo2 = normalizeSpeakerName(noColon[1]);
+            var dlg2 = {
               id: idCounter++,
               type: 'dialogue',
               page: currentPage,
-              speakers: spInfo.speakers,
-              speakerLabel: spInfo.speakerLabel,
-              text: lineText
+              speakers: spInfo2.speakers,
+              speakerLabel: spInfo2.speakerLabel,
+              text: noColon[2].trim()
             };
-            items.push(dlg);
-            lastDialogue = dlg;
-            lastSpeakerInfo = spInfo;
+            items.push(dlg2);
+            lastDialogue = dlg2;
+            lastSpeakerInfo = spInfo2;
             lastWasDirection = false;
             continue;
           }
-        }
 
-        // 콜론 누락 예외 (예: 26쪽 "3번 배심원 그걸 알아서 뭐하시게.")
-        var noColon = cleaned.match(/^(\d+번\s*배심원|배심원장|재판장의\s*목소리|경비)\s+(.+)$/);
-        if (noColon) {
-          var spInfo2 = normalizeSpeakerName(noColon[1]);
-          var dlg2 = {
-            id: idCounter++,
-            type: 'dialogue',
-            page: currentPage,
-            speakers: spInfo2.speakers,
-            speakerLabel: spInfo2.speakerLabel,
-            text: noColon[2].trim()
-          };
-          items.push(dlg2);
-          lastDialogue = dlg2;
-          lastSpeakerInfo = spInfo2;
-          lastWasDirection = false;
-          continue;
-        }
-
-        // 화자명 없는 연속 대사
-        if (lastSpeakerInfo) {
-          if (lastWasDirection) {
-            var dlgCont = {
-              id: idCounter++,
-              type: 'dialogue',
-              page: currentPage,
-              speakers: lastSpeakerInfo.speakers.slice(),
-              speakerLabel: lastSpeakerInfo.speakerLabel,
-              text: cleaned
-            };
-            items.push(dlgCont);
-            lastDialogue = dlgCont;
-            lastWasDirection = false;
-          } else if (lastDialogue) {
-            lastDialogue.text = lastDialogue.text + '\n' + cleaned;
+          // 화자명 없는 연속 대사 연결
+          if (lastSpeakerInfo) {
+            if (lastWasDirection) {
+              var dlgCont = {
+                id: idCounter++,
+                type: 'dialogue',
+                page: currentPage,
+                speakers: lastSpeakerInfo.speakers.slice(),
+                speakerLabel: lastSpeakerInfo.speakerLabel,
+                text: cleaned
+              };
+              items.push(dlgCont);
+              lastDialogue = dlgCont;
+              lastWasDirection = false;
+            } else if (lastDialogue) {
+              lastDialogue.text = lastDialogue.text + '\n' + cleaned;
+            }
           }
         }
-      }
 
-      var dialogues = [];
-      var roleCounts = {};
-      var pageMap = {};
-      for (var idx = 0; idx < items.length; idx++) {
-        var it = items[idx];
-        it.itemIndex = idx;
-        if (it.page != null) pageMap[it.page] = true;
-        if (it.type === 'dialogue') {
-          it.dialogueIndex = dialogues.length;
-          dialogues.push(it);
-          for (var s = 0; s < it.speakers.length; s++) {
-            var sp = it.speakers[s];
-            roleCounts[sp] = (roleCounts[sp] || 0) + 1;
+        var dialogues = [];
+        var roleCounts = {};
+        var pageMap = {};
+        for (var idx = 0; idx < items.length; idx++) {
+          var it = items[idx];
+          it.itemIndex = idx;
+          if (it.page != null) pageMap[it.page] = true;
+          if (it.type === 'dialogue') {
+            it.dialogueIndex = dialogues.length;
+            dialogues.push(it);
+            for (var s = 0; s < it.speakers.length; s++) {
+              var sp = it.speakers[s];
+              roleCounts[sp] = (roleCounts[sp] || 0) + 1;
+            }
           }
         }
+
+        function roleOrder(name) {
+          if (name === '배심원장') return 1;
+          var m = name.match(/^(\d+)번 배심원$/);
+          if (m) return 10 + parseInt(m[1], 10);
+          if (name === '재판장의 목소리') return 100;
+          if (name === '경비') return 101;
+          return 200;
+        }
+
+        var roles = Object.keys(roleCounts).sort(function (a, b) {
+          var d = roleOrder(a) - roleOrder(b);
+          return d !== 0 ? d : a.localeCompare(b, 'ko');
+        });
+        var pages = Object.keys(pageMap).map(Number).sort(function (a, b) { return a - b; });
+        return { items: items, dialogues: dialogues, roles: roles, roleCounts: roleCounts, pages: pages };
       }
 
-      function roleOrder(name) {
-        if (name === '배심원장') return 1;
-        var m = name.match(/^(\d+)번 배심원$/);
-        if (m) return 10 + parseInt(m[1], 10);
-        if (name === '재판장의 목소리') return 100;
-        if (name === '경비') return 101;
-        return 200;
+      // =========================================================================
+      // 4. 무서버 인라인 URL 공유 (외부 라이브러리 없음)
+      // =========================================================================
+      function encodeBase64Url(obj) {
+        var json = JSON.stringify(obj);
+        var bin = encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, function (_, p1) {
+          return String.fromCharCode(parseInt(p1, 16));
+        });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
-      var roles = Object.keys(roleCounts).sort(function (a, b) {
-        var d = roleOrder(a) - roleOrder(b);
-        return d !== 0 ? d : a.localeCompare(b, 'ko');
-      });
-      var pages = Object.keys(pageMap).map(Number).sort(function (a, b) { return a - b; });
-      return { items: items, dialogues: dialogues, roles: roles, roleCounts: roleCounts, pages: pages };
-    }
-
-    function encodeShareState(obj) {
-      var json = JSON.stringify(obj);
-      var bytes = encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, function (_, p1) {
-        return String.fromCharCode(parseInt(p1, 16));
-      });
-      return btoa(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function decodeShareState(str) {
-      try {
-        var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-        while (b64.length % 4) b64 += '=';
-        var bin = atob(b64);
-        var pct = '';
-        for (var i = 0; i < bin.length; i++) {
-          pct += '%' + ('00' + bin.charCodeAt(i).toString(16)).slice(-2);
-        }
-        return JSON.parse(decodeURIComponent(pct));
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function copyTextSafe(text) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
-            return execCommandCopy(text);
-          });
-        }
-      } catch (e) {}
-      return Promise.resolve(execCommandCopy(text));
-    }
-
-    function execCommandCopy(text) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        return ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    // =========================================================================
-    // 3. React 18 애플리케이션 (NO JSX, React.createElement 전용)
-    // =========================================================================
-    function mountApp() {
-      var React = window.React;
-      var ReactDOM = window.ReactDOM;
-      var h = React.createElement;
-      var useState = React.useState;
-      var useEffect = React.useEffect;
-      var useMemo = React.useMemo;
-      var useRef = React.useRef;
-      var useCallback = React.useCallback;
-
-      var rawEl = document.getElementById('raw-script-source');
-      var DEFAULT_SCRIPT = rawEl ? rawEl.textContent : '';
-
-      // React ErrorBoundary
-      class ErrorBoundary extends React.Component {
-        constructor(props) {
-          super(props);
-          this.state = { hasError: false, message: '' };
-        }
-        static getDerivedStateFromError(error) {
-          return { hasError: true, message: String(error && error.message ? error.message : error) };
-        }
-        render() {
-          if (this.state.hasError) {
-            return h('div', { className: 'error-box' },
-              h('h3', { style: { margin: '0 0 8px', color: 'var(--danger)' } }, '화면 렌더링 오류'),
-              h('p', { className: 'muted small' }, this.state.message),
-              h('button', { className: 'btn-accent', onClick: function () { location.reload(); } }, '다시 불러오기')
-            );
+      function decodeBase64Url(str) {
+        try {
+          var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          var bin = atob(b64);
+          var pct = '';
+          for (var i = 0; i < bin.length; i++) {
+            pct += '%' + ('00' + bin.charCodeAt(i).toString(16)).slice(-2);
           }
-          return this.props.children;
-        }
+          return JSON.parse(decodeURIComponent(pct));
+        } catch (e) { return null; }
       }
 
-      function renderFormattedText(text) {
-        var parts = text.split(/(\*?\s*\([^)]+\)\s*\*?)/g);
-        return parts.map(function (part, idx) {
-          if (!part) return null;
-          if (/^\*?\s*\([^)]+\)\s*\*?$/.test(part)) {
-            return h('span', { key: idx, className: 'inline-dir' }, part.replace(/\*/g, '').trim());
+      function copyTextSafe(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return Promise.resolve(true);
+        } catch (e) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
           }
-          return h('span', { key: idx }, part.replace(/\*/g, ''));
+        } catch (e) {}
+        return Promise.resolve(false);
+      }
+
+      // =========================================================================
+      // 5. 애플리케이션 상태 관리
+      // =========================================================================
+      var state = {
+        theme: 'dark',
+        fontSize: 'md',
+        viewMode: 'slideshow', // slideshow | page | full | edit
+        scriptText: DEFAULT_SCRIPT,
+        editorDraft: DEFAULT_SCRIPT,
+        selectedRoles: ['3번 배심원'],
+        dualFilter: 'all', // all | first | second
+        rolePanelOpen: true,
+
+        // Slideshow
+        cueCount: 2,
+        pageMode: 'all', // all | single | range
+        singlePage: 2,
+        rangeStart: 2,
+        rangeEnd: 58,
+        hideMyLine: false,
+        isRevealed: false,
+        revealTiming: '80', // 80 | 90 | manual
+        speedMode: 'auto', // auto | manual
+        autoSpeed: 'medium', // slow | medium | fast
+        manualSec: 8,
+        isPlaying: false,
+        currentIdx: 0,
+        remainingSec: 8,
+
+        // Extras
+        bookmarks: [],
+        bookmarkOnly: false,
+        ttsEnabled: false,
+        contextOpen: false,
+        searchOpen: false,
+        searchQuery: '',
+        shareModalUrl: null,
+
+        // Page Script
+        scriptPage: 2,
+        onlyMyPages: false,
+        revealedIds: {},
+        writingIds: {},
+        draftInputs: {},
+        records: safeGetStorage(STORAGE_RECORDS, {}),
+
+        // Full Script
+        fullSearch: ''
+      };
+
+      var parsed = parseScript(state.scriptText);
+      var timerHandle = null;
+      var toastHandle = null;
+      var lastTtsSlideId = null;
+
+      function showToast(msg) {
+        var root = document.getElementById('toast-root');
+        if (!root) return;
+        root.innerHTML = '<div class="toast">' + escHtml(msg) + '</div>';
+        if (toastHandle) clearTimeout(toastHandle);
+        toastHandle = setTimeout(function () { root.innerHTML = ''; }, 2600);
+      }
+
+      function applyThemeAndFont() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-font', state.fontSize);
+      }
+
+      function getActiveRoles() {
+        if (state.selectedRoles.length >= 2) {
+          if (state.dualFilter === 'first') return [state.selectedRoles[0]];
+          if (state.dualFilter === 'second') return [state.selectedRoles[1]];
+        }
+        return state.selectedRoles;
+      }
+
+      function getDerived() {
+        var activeRoles = getActiveRoles();
+        var allMyDialogues = activeRoles.length === 0 ? [] : parsed.dialogues.filter(function (d) {
+          return d.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
+        });
+        var myPagesMap = {};
+        for (var i = 0; i < allMyDialogues.length; i++) {
+          var p = allMyDialogues[i].page;
+          if (p != null) myPagesMap[p] = (myPagesMap[p] || 0) + 1;
+        }
+        var myPageList = Object.keys(myPagesMap).map(Number).sort(function (a, b) { return a - b; });
+        var slides = allMyDialogues.filter(function (d) {
+          if (state.bookmarkOnly && state.bookmarks.indexOf(d.id) === -1) return false;
+          if (state.pageMode === 'single') return d.page === state.singlePage;
+          if (state.pageMode === 'range') {
+            var lo = Math.min(state.rangeStart, state.rangeEnd);
+            var hi = Math.max(state.rangeStart, state.rangeEnd);
+            return d.page >= lo && d.page <= hi;
+          }
+          return true;
+        });
+        if (state.currentIdx >= slides.length) state.currentIdx = Math.max(0, slides.length - 1);
+        var currentSlide = slides[state.currentIdx] || null;
+
+        var cues = [], dirs = [];
+        if (currentSlide) {
+          var dIdx = currentSlide.dialogueIndex;
+          if (state.cueCount === 2 && dIdx >= 2) cues.push(parsed.dialogues[dIdx - 2]);
+          if (dIdx >= 1) cues.push(parsed.dialogues[dIdx - 1]);
+          var prevItemIdx = dIdx >= 1 ? parsed.dialogues[dIdx - 1].itemIndex : -1;
+          for (var j = prevItemIdx + 1; j < currentSlide.itemIndex; j++) {
+            if (parsed.items[j] && parsed.items[j].type === 'direction') dirs.push(parsed.items[j]);
+          }
+        }
+
+        // 슬라이드 총 유지 시간 계산
+        var slideDuration = 8;
+        if (currentSlide) {
+          var baseDur;
+          if (state.speedMode === 'manual') {
+            baseDur = state.manualSec;
+          } else {
+            var prof = SPEED_PROFILES[state.autoSpeed] || SPEED_PROFILES.medium;
+            var myLen = getSpokenText(currentSlide.text).length;
+            var cueLen = 0;
+            for (var c = 0; c < cues.length; c++) cueLen += getSpokenText(cues[c].text).length;
+            var cueBonus = Math.min(prof.cueMax, cueLen * prof.cuePerChar);
+            var rawDur = prof.base + myLen * prof.perChar + cueBonus;
+            baseDur = Math.max(prof.min, Math.min(prof.max, rawDur));
+          }
+          if (state.hideMyLine && state.revealTiming !== 'manual') {
+            baseDur += 1.5;
+          }
+          slideDuration = Math.round(baseDur * 10) / 10;
+        }
+
+        // 정답 공개 시점 계산
+        var revealAtSec = null;
+        if (state.hideMyLine && state.revealTiming !== 'manual') {
+          if (state.revealTiming === '90') {
+            revealAtSec = Math.max(1.0, Math.min(slideDuration * 0.90, slideDuration - 1.2));
+          } else {
+            revealAtSec = Math.max(1.0, Math.min(slideDuration * 0.80, slideDuration - 1.6));
+          }
+        }
+
+        return {
+          activeRoles: activeRoles,
+          allMyDialogues: allMyDialogues,
+          myPagesMap: myPagesMap,
+          myPageList: myPageList,
+          slides: slides,
+          currentSlide: currentSlide,
+          cues: cues,
+          dirs: dirs,
+          slideDuration: slideDuration,
+          revealAtSec: revealAtSec
+        };
+      }
+
+      // =========================================================================
+      // 6. 타이머 및 TTS 제어 (부분 DOM 업데이트로 60fps 반응성 유지)
+      // =========================================================================
+      function stopTimer() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      function speakCueIfNeeded(derived) {
+        if (!state.ttsEnabled || !state.isPlaying || !derived.currentSlide) return;
+        if (lastTtsSlideId === derived.currentSlide.id) return;
+        lastTtsSlideId = derived.currentSlide.id;
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          var cue = derived.cues[derived.cues.length - 1];
+          if (!cue) return;
+          var cueMine = cue.speakers.some(function (sp) { return state.selectedRoles.indexOf(sp) !== -1; });
+          if (cueMine) return;
+          var txt = getSpokenText(cue.text);
+          if (!txt) return;
+          var u = new SpeechSynthesisUtterance(txt);
+          u.lang = 'ko-KR';
+          u.rate = state.autoSpeed === 'fast' ? 1.15 : state.autoSpeed === 'slow' ? 0.9 : 1.0;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function startTimerIfPlaying() {
+        stopTimer();
+        if (!state.isPlaying || state.viewMode !== 'slideshow') return;
+        var derived = getDerived();
+        if (!derived.currentSlide) {
+          state.isPlaying = false;
+          return;
+        }
+        speakCueIfNeeded(derived);
+
+        var totalMs = derived.slideDuration * 1000;
+        var startTime = Date.now();
+        state.remainingSec = derived.slideDuration;
+
+        timerHandle = setInterval(function () {
+          var elapsed = Date.now() - startTime;
+          var left = Math.max(0, (totalMs - elapsed) / 1000);
+          state.remainingSec = left;
+
+          // 부분 DOM 업데이트 (전체 리렌더링 방지)
+          var pct = totalMs > 0 ? Math.max(0, Math.min(100, (left / derived.slideDuration) * 100)) : 0;
+          var gf = document.getElementById('gauge-fill');
+          if (gf) gf.style.width = pct + '%';
+          var rl = document.getElementById('remain-label');
+          if (rl) rl.textContent = '다음까지 ' + left.toFixed(1) + '초';
+
+          if (state.hideMyLine && !state.isRevealed && derived.revealAtSec !== null) {
+            var revLeft = Math.max(0, derived.revealAtSec - elapsed / 1000);
+            var rc = document.getElementById('reveal-countdown');
+            if (rc) rc.textContent = '정답 공개까지 ' + revLeft.toFixed(1) + '초 · 클릭 또는 Enter / R 키로 즉시 보기';
+            if (elapsed >= derived.revealAtSec * 1000) {
+              state.isRevealed = true;
+              renderSlideCardOnly();
+            }
+          }
+
+          if (elapsed >= totalMs) {
+            stopTimer();
+            if (state.currentIdx < derived.slides.length - 1) {
+              state.currentIdx += 1;
+              state.isRevealed = false;
+              lastTtsSlideId = null;
+              render();
+              startTimerIfPlaying();
+            } else {
+              state.isPlaying = false;
+              showToast('마지막 대사까지 리허설을 완료했습니다!');
+              render();
+            }
+          }
+        }, 80);
+      }
+
+      function renderSlideCardOnly() {
+        var holder = document.getElementById('slide-card-holder');
+        if (!holder) { render(); return; }
+        holder.innerHTML = buildSlideCardHtml(getDerived());
+      }
+
+      // =========================================================================
+      // 7. HTML 빌더
+      // =========================================================================
+      function buildSlideCardHtml(d) {
+        if (!d.currentSlide) {
+          return '<section class="card" style="text-align:center;padding:36px 16px;">' +
+            '<div style="font-weight:800;margin-bottom:6px;">선택한 조건에 해당하는 대사가 없습니다.</div>' +
+            '<div class="small muted">쪽수 구간이나 북마크 필터, 선택한 배역을 확인해 주세요.</div>' +
+            '</section>';
+        }
+        var cur = d.currentSlide;
+        var progressPct = d.slides.length > 0 ? Math.round(((state.currentIdx + 1) / d.slides.length) * 100) : 0;
+        var countdownPct = d.slideDuration > 0 ? Math.max(0, Math.min(100, (state.remainingSec / d.slideDuration) * 100)) : 0;
+
+        // 연속 대사 체크
+        var immCue = d.cues[d.cues.length - 1] || null;
+        var consecLabel = '';
+        if (immCue) {
+          var cueMine = immCue.speakers.some(function (sp) { return state.selectedRoles.indexOf(sp) !== -1; });
+          if (cueMine) {
+            consecLabel = immCue.speakerLabel === cur.speakerLabel ? '연속 대사 · 동일 배역' : '연속 대사 · 내 다른 배역';
+          }
+        }
+
+        var jumpOpts = d.myPageList.map(function (p) {
+          return '<option value="' + p + '"' + (p === cur.page ? ' selected' : '') + '>' + p + '쪽 이동 (' + d.myPagesMap[p] + ')</option>';
+        }).join('');
+
+        var isBookmarked = state.bookmarks.indexOf(cur.id) !== -1;
+        var markerHtml = (state.hideMyLine && d.revealAtSec !== null)
+          ? '<div class="gauge-marker" style="left:' + Math.max(0, Math.min(100, (1 - d.revealAtSec / d.slideDuration) * 100)) + '%;" title="정답 공개 시점"></div>'
+          : '';
+
+        var cuesHtml = d.cues.length === 0
+          ? '<div class="cue-box muted" style="font-style:italic;">첫 대사입니다.</div>'
+          : d.cues.map(function (cue, idx) {
+              var isImm = idx === d.cues.length - 1;
+              var label = (state.cueCount === 2 && !isImm ? '전전 대사' : '직전 대사') + ' · ' + cue.page + '쪽';
+              return '<div class="cue-box' + (!isImm ? ' prev2' : '') + '">' +
+                '<div class="flex-row" style="margin-bottom:4px;">' +
+                roleBadgeHtml(cue.speakers[0]) +
+                '<span class="small muted">' + escHtml(label) + '</span>' +
+                '</div>' +
+                '<div style="white-space:pre-line;">' + formatDialogueHtml(cue.text) + '</div>' +
+                '</div>';
+            }).join('');
+
+        var dirsHtml = d.dirs.map(function (dir) {
+          return '<div class="dir-box">* ' + escHtml(dir.text) + ' *</div>';
+        }).join('');
+
+        var myBadges = cur.speakers.map(function (sp) { return roleBadgeHtml(sp, '🎤'); }).join(' ');
+
+        // 내 대사 영역 (가리기 모드 시 DOM에 텍스트 전혀 렌더링하지 않음)
+        var myContentHtml;
+        if (state.hideMyLine && !state.isRevealed) {
+          var subMsg = (state.revealTiming !== 'manual' && state.isPlaying && d.revealAtSec !== null)
+            ? '정답 공개까지 ' + Math.max(0, d.revealAtSec - (d.slideDuration - state.remainingSec)).toFixed(1) + '초 · 클릭 또는 Enter / R 키로 즉시 보기'
+            : '클릭 또는 Enter / R 키를 눌러 정답을 확인하세요';
+          myContentHtml =
+            '<div class="hidden-line-mask">' +
+            '<div class="hidden-line-icon" aria-hidden="true">🙈</div>' +
+            '<div class="hidden-line-title">대사가 가려져 있습니다</div>' +
+            '<div class="hidden-line-sub" id="reveal-countdown">' + escHtml(subMsg) + '</div>' +
+            '</div>';
+        } else {
+          myContentHtml = '<div class="my-line-text">' + formatDialogueHtml(cur.text) + '</div>';
+        }
+
+        return '<section class="card slide-card">' +
+          '<div class="slide-meta">' +
+            '<div class="flex-row">' +
+              '<span class="page-badge">원본 ' + cur.page + '쪽</span>' +
+              '<span class="small" style="font-weight:700;">' + (state.currentIdx + 1) + ' / ' + d.slides.length + ' (' + progressPct + '%)</span>' +
+              (consecLabel ? '<span class="consec-badge">⚡ ' + escHtml(consecLabel) + '</span>' : '') +
+            '</div>' +
+            '<div class="flex-row">' +
+              (d.myPageList.length > 0 ? '<select data-action="jump-page" style="padding:5px 8px;font-size:12px;">' + jumpOpts + '</select>' : '') +
+              '<button class="btn-pill ' + (isBookmarked ? 'btn-accent' : 'btn-soft') + '" data-action="toggle-bookmark" data-id="' + cur.id + '">' + (isBookmarked ? '★ 저장됨' : '☆ 북마크') + '</button>' +
+              '<button class="btn-pill btn-soft" data-action="open-context">📄 문맥</button>' +
+              '<button class="btn-pill btn-soft" data-action="open-search">🔍 검색</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gauge-track">' +
+            '<div class="gauge-fill" id="gauge-fill" style="width:' + (state.isPlaying ? countdownPct : 100) + '%;"></div>' +
+            markerHtml +
+          '</div>' +
+          '<div class="slide-body">' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              '<div class="flex-between">' +
+                '<span class="section-label">직전 대사 (CUE LINE)</span>' +
+              '</div>' +
+              cuesHtml +
+              dirsHtml +
+            '</div>' +
+            '<div class="my-line-box" data-action="toggle-reveal">' +
+              '<div class="flex-between" style="margin-bottom:12px;">' +
+                '<div class="flex-row">' +
+                  myBadges +
+                  (cur.speakers.length > 1 ? '<span class="small" style="color:var(--accent);font-weight:700;">(동시 대사)</span>' : '') +
+                '</div>' +
+                (state.hideMyLine ? '<span class="small muted">' + (state.isRevealed ? '탭하여 다시 가리기' : '탭하여 확인') + '</span>' : '') +
+              '</div>' +
+              myContentHtml +
+            '</div>' +
+          '</div>' +
+        '</section>';
+      }
+
+      function buildRoleSelectorHtml() {
+        var presetsHtml = DUAL_PRESETS.map(function (pr) {
+          var active = state.selectedRoles.length === pr.roles.length &&
+            pr.roles.every(function (r) { return state.selectedRoles.indexOf(r) !== -1; });
+          return '<button class="' + (active ? 'btn-accent' : 'btn-soft') + '" data-action="apply-preset" data-preset="' + pr.id + '">🎭 ' + escHtml(pr.label) + '</button>';
+        }).join('');
+
+        var chipsHtml = parsed.roles.map(function (role) {
+          var sel = state.selectedRoles.indexOf(role) !== -1;
+          return '<button class="role-chip' + (sel ? ' selected' : '') + '" data-action="toggle-role" data-role="' + escHtml(role) + '">' +
+            '<span class="role-dot" style="background:' + getRoleHex(role) + ';"></span>' +
+            '<span>' + escHtml(role) + '</span>' +
+            '<span class="small muted">' + parsed.roleCounts[role] + '</span>' +
+            '</button>';
+        }).join('');
+
+        var dualFilterHtml = '';
+        if (state.selectedRoles.length >= 2) {
+          var opts = [
+            { k: 'all', l: '합본 전체 보기' },
+            { k: 'first', l: state.selectedRoles[0] + '만' },
+            { k: 'second', l: state.selectedRoles[1] + '만' }
+          ];
+          dualFilterHtml = '<div class="flex-row" style="padding-top:6px;border-top:1px solid var(--border);">' +
+            '<span class="small muted" style="font-weight:700;">합본 파트:</span>' +
+            opts.map(function (o) {
+              return '<button class="btn-pill ' + (state.dualFilter === o.k ? 'btn-primary' : 'btn-soft') + '" data-action="set-dual-filter" data-val="' + o.k + '">' + escHtml(o.l) + '</button>';
+            }).join('') +
+            '</div>';
+        }
+
+        return '<section class="card">' +
+          '<div class="card-header">' +
+            '<div class="flex-row">' +
+              '<span class="section-label">내 배역 선택</span>' +
+              '<span class="small muted">' + escHtml(state.selectedRoles.join(' + ')) + '</span>' +
+            '</div>' +
+            '<button class="btn-pill btn-soft" data-action="toggle-role-panel">' + (state.rolePanelOpen ? '접기 ▲' : '배역 변경 ▼') + '</button>' +
+          '</div>' +
+          (state.rolePanelOpen
+            ? '<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">' +
+                '<div class="chip-wrap">' + presetsHtml + '</div>' +
+                '<div class="chip-wrap">' + chipsHtml + '</div>' +
+                dualFilterHtml +
+              '</div>'
+            : '') +
+          '</section>';
+      }
+
+      function buildSlideshowViewHtml(d) {
+        var singleOpts = parsed.pages.map(function (p) {
+          return '<option value="' + p + '"' + (p === state.singlePage ? ' selected' : '') + '>' + p + '쪽 (내 대사 ' + (d.myPagesMap[p] || 0) + ')</option>';
+        }).join('');
+        var rangeStartOpts = parsed.pages.map(function (p) {
+          return '<option value="' + p + '"' + (p === state.rangeStart ? ' selected' : '') + '>' + p + '쪽</option>';
+        }).join('');
+        var rangeEndOpts = parsed.pages.map(function (p) {
+          return '<option value="' + p + '"' + (p === state.rangeEnd ? ' selected' : '') + '>' + p + '쪽</option>';
+        }).join('');
+
+        var progressPct = d.slides.length > 0 ? Math.round(((state.currentIdx + 1) / d.slides.length) * 100) : 0;
+
+        return '' +
+          '<section class="card" style="display:flex;flex-direction:column;gap:10px;">' +
+            '<div class="flex-between">' +
+              '<div class="flex-row">' +
+                '<div class="seg-group">' +
+                  [{ k: 'all', l: '전체 대본' }, { k: 'single', l: '특정 1쪽' }, { k: 'range', l: '쪽수 구간' }].map(function (m) {
+                    return '<button class="seg-btn' + (state.pageMode === m.k ? ' active-primary' : '') + '" data-action="set-page-mode" data-val="' + m.k + '">' + m.l + '</button>';
+                  }).join('') +
+                '</div>' +
+                (state.pageMode === 'single' ? '<select data-action="set-single-page">' + singleOpts + '</select>' : '') +
+                (state.pageMode === 'range'
+                  ? '<div class="flex-row"><select data-action="set-range-start">' + rangeStartOpts + '</select><span class="muted">~</span><select data-action="set-range-end">' + rangeEndOpts + '</select></div>'
+                  : '') +
+              '</div>' +
+              '<div class="flex-row">' +
+                '<div class="seg-group">' +
+                  '<button class="seg-btn' + (state.cueCount === 1 ? ' active' : '') + '" data-action="set-cue" data-val="1">직전 1개</button>' +
+                  '<button class="seg-btn' + (state.cueCount === 2 ? ' active' : '') + '" data-action="set-cue" data-val="2">직전 2개</button>' +
+                '</div>' +
+                '<button class="' + (state.hideMyLine ? 'btn-danger' : 'btn-soft') + '" data-action="toggle-hide">' + (state.hideMyLine ? '🙈 가리기 ON' : '👁️ 내 대사 가리기') + '</button>' +
+                '<button class="' + (state.bookmarkOnly ? 'btn-accent' : 'btn-soft') + '" data-action="toggle-bm-only">⭐ 북마크 (' + state.bookmarks.length + ')</button>' +
+                '<button class="' + (state.ttsEnabled ? 'btn-primary' : 'btn-soft') + '" data-action="toggle-tts">' + (state.ttsEnabled ? '🔊 음성 ON' : '🔇 음성') + '</button>' +
+              '</div>' +
+            '</div>' +
+            (state.hideMyLine
+              ? '<div class="flex-row" style="padding-top:8px;border-top:1px solid var(--border);">' +
+                  '<span class="small muted" style="font-weight:700;">정답 공개 시점:</span>' +
+                  '<div class="seg-group">' +
+                    REVEAL_OPTIONS.map(function (o) {
+                      return '<button class="seg-btn' + (state.revealTiming === o.k ? ' active' : '') + '" data-action="set-reveal-timing" data-val="' + o.k + '">' + o.l + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>'
+              : '') +
+          '</section>' +
+          '<div id="slide-card-holder">' + buildSlideCardHtml(d) + '</div>' +
+          '<section class="card" style="display:flex;flex-direction:column;gap:12px;">' +
+            '<div style="display:flex;flex-direction:column;gap:6px;">' +
+              '<div class="flex-between small">' +
+                '<span class="muted">진행: ' + (d.slides.length > 0 ? state.currentIdx + 1 : 0) + ' / ' + d.slides.length + ' (' + progressPct + '%) · 현재 슬라이드 ' + d.slideDuration.toFixed(1) + '초</span>' +
+                '<span id="remain-label" style="font-weight:800;color:' + (state.isPlaying ? 'var(--accent)' : 'var(--text-muted)') + ';">' +
+                  (state.isPlaying ? '다음까지 ' + state.remainingSec.toFixed(1) + '초' : '대기 중 (' + d.slideDuration.toFixed(1) + '초)') +
+                '</span>' +
+              '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + progressPct + '%;"></div></div>' +
+            '</div>' +
+            '<div class="controls-row">' +
+              '<div class="controls-btns">' +
+                '<button data-action="slide-reset">⏮ 처음</button>' +
+                '<button data-action="slide-prev"' + (state.currentIdx <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
+                '<button class="' + (state.isPlaying ? 'btn-danger' : 'btn-accent') + '" data-action="slide-play"' + (d.slides.length === 0 ? ' disabled' : '') + '>' + (state.isPlaying ? '⏸ 일시정지' : '▶ 자동 재생') + '</button>' +
+                '<button data-action="slide-next"' + (state.currentIdx >= d.slides.length - 1 ? ' disabled' : '') + '>다음 ▶</button>' +
+              '</div>' +
+              '<div class="controls-btns">' +
+                '<div class="seg-group">' +
+                  '<button class="seg-btn' + (state.speedMode === 'auto' ? ' active-primary' : '') + '" data-action="set-speed-mode" data-val="auto">자동 속도</button>' +
+                  '<button class="seg-btn' + (state.speedMode === 'manual' ? ' active-primary' : '') + '" data-action="set-speed-mode" data-val="manual">수동 간격</button>' +
+                '</div>' +
+                (state.speedMode === 'auto'
+                  ? '<div class="seg-group">' +
+                      ['slow', 'medium', 'fast'].map(function (lvl) {
+                        return '<button class="seg-btn' + (state.autoSpeed === lvl ? ' active' : '') + '" data-action="set-auto-speed" data-val="' + lvl + '">' + SPEED_PROFILES[lvl].label + '</button>';
+                      }).join('') +
+                    '</div>'
+                  : '<div class="flex-row">' +
+                      '<input type="range" min="2" max="30" step="1" value="' + state.manualSec + '" data-action="set-manual-sec" style="width:110px;" />' +
+                      '<span class="small" style="font-weight:800;">' + state.manualSec + '초</span>' +
+                    '</div>') +
+              '</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function buildPageScriptViewHtml(d) {
+        var pageItems = parsed.items.filter(function (it) { return it.page === state.scriptPage; });
+        var myLines = pageItems.filter(function (it) {
+          return it.type === 'dialogue' && it.speakers.some(function (sp) { return d.activeRoles.indexOf(sp) !== -1; });
+        });
+        var passedCnt = myLines.filter(function (l) { return state.records[l.id] && state.records[l.id].passed; }).length;
+        var navPages = state.onlyMyPages && d.myPageList.length > 0 ? d.myPageList : parsed.pages;
+        var allRevealed = myLines.length > 0 && myLines.every(function (l) { return state.revealedIds[l.id]; });
+
+        var pageOpts = parsed.pages.map(function (p) {
+          return '<option value="' + p + '"' + (p === state.scriptPage ? ' selected' : '') + '>원본 ' + p + '쪽 (내 대사 ' + (d.myPagesMap[p] || 0) + ')</option>';
+        }).join('');
+
+        var bodyHtml = pageItems.length === 0
+          ? '<div class="muted" style="text-align:center;padding:24px;">이 쪽에 대본 내용이 없습니다.</div>'
+          : pageItems.map(function (it) {
+              if (it.type === 'direction') {
+                return '<div class="script-dir">* ' + escHtml(it.text) + ' *</div>';
+              }
+              var isMine = it.speakers.some(function (sp) { return d.activeRoles.indexOf(sp) !== -1; });
+              if (!isMine) {
+                return '<div class="script-line"><strong>' + escHtml(it.speakerLabel) + ' : </strong><span style="white-space:pre-line;">' + formatDialogueHtml(it.text) + '</span></div>';
+              }
+              var rev = Boolean(state.revealedIds[it.id]);
+              var wrt = Boolean(state.writingIds[it.id]);
+              var rec = state.records[it.id];
+              var speakerHtml = state.selectedRoles.length >= 2
+                ? it.speakers.map(function (sp) { return roleBadgeHtml(sp); }).join(' ') + ' <strong>:</strong>'
+                : '<strong style="color:var(--accent);">' + escHtml(it.speakerLabel) + ' :</strong>';
+
+              return '<div class="my-script-card' + (rec && rec.passed ? ' passed' : '') + '">' +
+                '<div class="flex-row">' +
+                  speakerHtml +
+                  '<button class="btn-pill ' + (rev ? 'btn-primary' : 'btn-soft') + '" data-action="page-toggle-rev" data-id="' + it.id + '">' + (rev ? '정답 숨기기' : '정답 보기') + '</button>' +
+                  '<button class="btn-pill ' + (wrt ? 'btn-accent' : 'btn-soft') + '" data-action="page-toggle-wrt" data-id="' + it.id + '">쓰기</button>' +
+                  (rec ? '<span class="' + (rec.passed ? 'pass-badge' : 'fail-badge') + '">' + (rec.passed ? '통과 ✓ (' + rec.bestScore + '%)' : '다시 도전 (' + rec.lastScore + '%)') + '</span>' : '') +
+                '</div>' +
+                (rev ? '<div class="answer-box">' + formatDialogueHtml(it.text) + '</div>' : '') +
+                (wrt
+                  ? '<div style="display:flex;flex-direction:column;gap:8px;">' +
+                      '<div class="write-row">' +
+                        '<textarea id="write-input-' + it.id + '" data-action="page-draft" data-id="' + it.id + '" placeholder="기억한 대사를 적고 채점하기를 누르세요 (Enter 채점)">' + escHtml(state.draftInputs[it.id] || '') + '</textarea>' +
+                        '<button class="btn-primary" data-action="page-grade" data-id="' + it.id + '">채점하기</button>' +
+                      '</div>' +
+                      (rec && !rec.passed
+                        ? '<div class="grade-feedback"><div style="font-weight:800;margin-bottom:4px;">일치율 ' + rec.lastScore + '% (70% 이상 통과) — 원문 비교:</div><div style="white-space:pre-line;">' + formatDialogueHtml(it.text) + '</div></div>'
+                        : '') +
+                    '</div>'
+                  : '') +
+              '</div>';
+            }).join('');
+
+        return '<section style="display:flex;flex-direction:column;gap:10px;">' +
+          '<div class="card" style="display:flex;flex-direction:column;gap:12px;">' +
+            '<div class="flex-between">' +
+              '<h2 style="margin:0;font-size:18px;font-weight:900;">쪽별 대본</h2>' +
+              '<div class="page-nav">' +
+                '<button class="page-nav-btn btn-soft" data-action="page-move" data-delta="-1"' + (navPages.length === 0 || state.scriptPage <= navPages[0] ? ' disabled' : '') + '>‹</button>' +
+                '<select data-action="page-select">' + pageOpts + '</select>' +
+                '<button class="page-nav-btn btn-soft" data-action="page-move" data-delta="1"' + (navPages.length === 0 || state.scriptPage >= navPages[navPages.length - 1] ? ' disabled' : '') + '>›</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="small muted">정답을 바로 보거나, 쓰기를 눌러 기억한 대사를 적어보세요.</div>' +
+            '<button class="full-width-btn btn-soft" data-action="page-write-all">외워서 쓰기</button>' +
+            '<div class="flex-between">' +
+              '<div class="flex-row">' +
+                '<span class="' + (myLines.length > 0 && passedCnt === myLines.length ? 'pass-badge' : 'btn-pill') + '" style="border:1px solid var(--border);">이 쪽 통과 ' + passedCnt + ' / ' + myLines.length + '</span>' +
+                '<label class="flex-row small muted" style="cursor:pointer;">' +
+                  '<input type="checkbox" data-action="page-only-mine"' + (state.onlyMyPages ? ' checked' : '') + ' /> 내 대사 있는 쪽만 이동' +
+                '</label>' +
+              '</div>' +
+              '<div class="flex-row">' +
+                '<button class="btn-pill btn-soft" data-action="page-reveal-all"' + (myLines.length === 0 ? ' disabled' : '') + '>' + (allRevealed ? '정답 모두 가리기' : '정답 모두 보기') + '</button>' +
+                '<button class="btn-pill btn-soft" data-action="page-reset-rec"' + (myLines.length === 0 ? ' disabled' : '') + '>이 쪽 기록 초기화</button>' +
+              '</div>' +
+            '</div>' +
+            '<hr style="border:none;border-top:1px solid var(--border);margin:2px 0;" />' +
+            bodyHtml +
+          '</div>' +
+          '<div class="small muted" style="padding:0 6px;">띄어쓰기와 문장부호는 제외하고, 대사 일치율이 70% 이상이면 통과해요. 연습 기록은 현재 브라우저에 저장돼요.</div>' +
+        '</section>';
+      }
+
+      function buildFullScriptViewHtml(d) {
+        var q = state.fullSearch.trim().toLowerCase();
+        var groups = [];
+        var curP = null, curList = [];
+        for (var i = 0; i < parsed.items.length; i++) {
+          var it = parsed.items[i];
+          if (q) {
+            var ok = it.text.toLowerCase().indexOf(q) !== -1 ||
+              (it.speakerLabel && it.speakerLabel.toLowerCase().indexOf(q) !== -1) ||
+              (it.page + '쪽').indexOf(q) !== -1;
+            if (!ok) continue;
+          }
+          if (it.page !== curP) {
+            if (curList.length > 0) groups.push({ page: curP, items: curList });
+            curP = it.page;
+            curList = [it];
+          } else {
+            curList.push(it);
+          }
+        }
+        if (curList.length > 0) groups.push({ page: curP, items: curList });
+
+        var listHtml = groups.length === 0
+          ? '<div class="muted" style="text-align:center;padding:32px;">검색 결과가 없습니다.</div>'
+          : groups.map(function (g) {
+              var itemsHtml = g.items.map(function (it) {
+                if (it.type === 'direction') return '<div class="script-dir">* ' + escHtml(it.text) + ' *</div>';
+                var isMine = it.speakers.some(function (sp) { return d.activeRoles.indexOf(sp) !== -1; });
+                return '<div class="' + (isMine ? 'full-mine' : 'script-line') + '">' +
+                  '<strong' + (isMine ? ' style="color:var(--accent);"' : '') + '>' + escHtml(it.speakerLabel) + ' : </strong>' +
+                  '<span style="white-space:pre-line;">' + formatDialogueHtml(it.text) + '</span>' +
+                  '</div>';
+              }).join('');
+              return '<div>' +
+                '<div class="full-page-header">' +
+                  '<strong style="color:var(--accent);">원본 ' + g.page + '쪽</strong>' +
+                  '<div class="flex-row">' +
+                    '<button class="btn-pill btn-accent" data-action="full-go-page" data-page="' + g.page + '">이 쪽 대본 연습</button>' +
+                    '<button class="btn-pill btn-primary" data-action="full-go-slide" data-page="' + g.page + '">이 쪽 슬라이드쇼</button>' +
+                  '</div>' +
+                '</div>' +
+                itemsHtml +
+              '</div>';
+            }).join('');
+
+        return '<section class="card" style="display:flex;flex-direction:column;gap:12px;">' +
+          '<div class="flex-between">' +
+            '<h2 style="margin:0;font-size:17px;font-weight:900;">전체 대본 보기 (2쪽 ~ 58쪽)</h2>' +
+            '<input type="text" id="full-search-input" data-action="full-search" value="' + escHtml(state.fullSearch) + '" placeholder="대사, 배역명, 쪽수(예: 16쪽) 검색..." style="width:100%;max-width:280px;" />' +
+          '</div>' +
+          '<div style="max-height:72vh;overflow-y:auto;padding-right:4px;">' + listHtml + '</div>' +
+        '</section>';
+      }
+
+      function buildEditViewHtml() {
+        return '<section class="card" style="display:flex;flex-direction:column;gap:12px;">' +
+          '<div class="flex-between">' +
+            '<div>' +
+              '<h2 style="margin:0;font-size:17px;font-weight:900;">대본 편집기</h2>' +
+              '<div class="small muted">형식: 배역명 : 대사 / 쪽수: 15쪽 / 지문: *지문*</div>' +
+            '</div>' +
+            '<div class="small" style="font-weight:700;color:var(--accent);">현재 파싱: ' + parsed.pages.length + '쪽 · ' + parsed.roles.length + '배역 · ' + parsed.dialogues.length + '대사</div>' +
+          '</div>' +
+          '<textarea id="editor-textarea" data-action="edit-draft" style="width:100%;min-height:54vh;font-family:monospace;line-height:1.55;">' + escHtml(state.editorDraft) + '</textarea>' +
+          '<div class="flex-between">' +
+            '<button class="btn-soft" data-action="edit-restore">원본 대본으로 복원</button>' +
+            '<button class="btn-accent" data-action="edit-apply">적용하기</button>' +
+          '</div>' +
+        '</section>';
+      }
+
+      function buildModalsHtml(d) {
+        var html = '';
+        // 주변 문맥 모달
+        if (state.contextOpen && d.currentSlide) {
+          var s = Math.max(0, d.currentSlide.itemIndex - 6);
+          var e = Math.min(parsed.items.length, d.currentSlide.itemIndex + 7);
+          var ctxItems = parsed.items.slice(s, e).map(function (it) {
+            if (it.type === 'direction') return '<div class="script-dir">* ' + escHtml(it.text) + ' *</div>';
+            var isCur = it.id === d.currentSlide.id;
+            return '<div class="' + (isCur ? 'full-mine' : 'script-line') + '">' +
+              roleBadgeHtml(it.speakers[0]) + ' <span style="white-space:pre-line;">' + formatDialogueHtml(it.text) + '</span>' +
+              '</div>';
+          }).join('');
+          html += '<div class="modal-backdrop" data-action="close-modals">' +
+            '<div class="modal-box" data-stop="1">' +
+              '<div class="modal-head"><span>주변 대본 문맥 (' + d.currentSlide.page + '쪽 부근)</span><button class="btn-pill btn-soft" data-action="close-modals">닫기 ✕</button></div>' +
+              '<div class="modal-body">' + ctxItems + '</div>' +
+            '</div></div>';
+        }
+        // 빠른 검색 드로어/모달
+        if (state.searchOpen) {
+          var q = state.searchQuery.trim().toLowerCase();
+          var matches = d.slides.filter(function (sl) {
+            if (!q) return true;
+            return sl.text.toLowerCase().indexOf(q) !== -1 || sl.speakerLabel.toLowerCase().indexOf(q) !== -1 || (sl.page + '쪽').indexOf(q) !== -1;
+          }).slice(0, 60);
+          var resHtml = matches.length === 0
+            ? '<div class="muted small" style="text-align:center;padding:20px;">일치하는 내 대사가 없습니다.</div>'
+            : matches.map(function (sl) {
+                var idx = d.slides.indexOf(sl);
+                return '<button class="search-item" data-action="search-jump" data-idx="' + idx + '">' +
+                  '<div class="flex-row">' + roleBadgeHtml(sl.speakers[0]) + '<span class="small muted">' + sl.page + '쪽 · #' + (idx + 1) + '</span></div>' +
+                  '<div class="small" style="color:var(--text);text-align:left;">' + escHtml(getSpokenText(sl.text).slice(0, 80)) + '</div>' +
+                  '</button>';
+              }).join('');
+          html += '<div class="modal-backdrop" data-action="close-modals">' +
+            '<div class="modal-box" data-stop="1">' +
+              '<div class="modal-head"><span>내 대사 빠른 검색</span><button class="btn-pill btn-soft" data-action="close-modals">닫기 ✕</button></div>' +
+              '<div class="modal-body">' +
+                '<input type="text" id="quick-search-input" data-action="quick-search" value="' + escHtml(state.searchQuery) + '" placeholder="대사 키워드 또는 쪽수(예: 16쪽) 입력..." style="width:100%;" />' +
+                '<div style="display:flex;flex-direction:column;gap:6px;">' + resHtml + '</div>' +
+              '</div>' +
+            '</div></div>';
+        }
+        // 공유 URL 수동 복사 모달
+        if (state.shareModalUrl) {
+          html += '<div class="modal-backdrop" data-action="close-modals">' +
+            '<div class="modal-box" data-stop="1">' +
+              '<div class="modal-head"><span>공유 URL 복사</span><button class="btn-pill btn-soft" data-action="close-modals">닫기 ✕</button></div>' +
+              '<div class="modal-body">' +
+                '<div class="small muted">아래 주소를 길게 눌러 복사한 뒤 단원들에게 전달하세요.</div>' +
+                '<textarea readonly style="width:100%;min-height:90px;font-size:12px;" onfocus="this.select()">' + escHtml(state.shareModalUrl) + '</textarea>' +
+              '</div>' +
+            '</div></div>';
+        }
+        return html;
+      }
+
+      // =========================================================================
+      // 8. 메인 렌더 함수
+      // =========================================================================
+      function render() {
+        applyThemeAndFont();
+        var d = getDerived();
+        var app = document.getElementById('app');
+        if (!app) return;
+
+        var fontBtns = [{ k: 'sm', l: '작게' }, { k: 'md', l: '보통' }, { k: 'lg', l: '크게' }].map(function (f) {
+          return '<button class="seg-btn' + (state.fontSize === f.k ? ' active' : '') + '" data-action="set-font" data-val="' + f.k + '">' + f.l + '</button>';
+        }).join('');
+
+        var navTabs = [
+          { k: 'slideshow', l: '슬라이드쇼 리허설' },
+          { k: 'page', l: '쪽별 대본 보기' },
+          { k: 'full', l: '전체 대본 보기' },
+          { k: 'edit', l: '대본 편집' }
+        ].map(function (t) {
+          return '<button class="nav-tab' + (state.viewMode === t.k ? ' active' : '') + '" data-action="set-view" data-val="' + t.k + '">' + t.l + '</button>';
+        }).join('');
+
+        var mainBody = '';
+        if (state.viewMode !== 'edit') mainBody += buildRoleSelectorHtml();
+        if (state.viewMode === 'slideshow') mainBody += buildSlideshowViewHtml(d);
+        else if (state.viewMode === 'page') mainBody += buildPageScriptViewHtml(d);
+        else if (state.viewMode === 'full') mainBody += buildFullScriptViewHtml(d);
+        else if (state.viewMode === 'edit') mainBody += buildEditViewHtml();
+
+        app.innerHTML =
+          '<div class="app-shell">' +
+            '<header class="topbar">' +
+              '<div class="topbar-inner">' +
+                '<div class="topbar-row">' +
+                  '<div class="brand">' +
+                    '<div class="brand-logo">12</div>' +
+                    '<div>' +
+                      '<div class="brand-title">12인의 성난 사람들 대본 연습실</div>' +
+                      '<div class="brand-sub">총 ' + parsed.pages.length + '쪽 · ' + parsed.roles.length + '배역 · ' + parsed.dialogues.length + '대사</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="util-group">' +
+                    '<div class="seg-group">' + fontBtns + '</div>' +
+                    '<button class="btn-soft" data-action="toggle-theme">' + (state.theme === 'dark' ? '☀️ 라이트' : '🌙 다크') + '</button>' +
+                    '<button class="btn-primary" data-action="share-url">🔗 공유 URL</button>' +
+                  '</div>' +
+                '</div>' +
+                '<nav class="nav-tabs">' + navTabs + '</nav>' +
+              '</div>' +
+            '</header>' +
+            '<main class="main">' + mainBody + '</main>' +
+            buildModalsHtml(d) +
+          '</div>';
+      }
+
+      // =========================================================================
+      // 9. 이벤트 위임 (클릭 / 변경 / 입력 / 키보드)
+      // =========================================================================
+      function handleShare() {
+        var payload = {
+          r: state.selectedRoles,
+          df: state.dualFilter,
+          vm: state.viewMode,
+          vp: state.scriptPage,
+          pm: state.pageMode,
+          sp: state.singlePage,
+          rs: state.rangeStart,
+          re: state.rangeEnd,
+          cc: state.cueCount,
+          sm: state.speedMode,
+          as: state.autoSpeed,
+          ms: state.manualSec,
+          hm: state.hideMyLine,
+          rt: state.revealTiming,
+          th: state.theme,
+          fs: state.fontSize
+        };
+        var isCustom = state.scriptText !== DEFAULT_SCRIPT;
+        var hashPrefix = isCustom ? '#script=' : '#s=';
+        if (isCustom) payload.s = state.scriptText;
+        var enc = encodeBase64Url(payload);
+        var base = window.location.href.split('#')[0];
+        var url = base + hashPrefix + enc;
+        try { window.history.replaceState(null, '', hashPrefix + enc); } catch (e) {}
+        copyTextSafe(url).then(function (ok) {
+          if (ok) showToast(isCustom ? '수정 대본 포함 공유 URL이 복사되었습니다!' : '초단축 공유 URL이 복사되었습니다!');
+          else { state.shareModalUrl = url; render(); }
         });
       }
 
-      function App() {
-        var _a = useState('dark'), theme = _a[0], setTheme = _a[1];
-        var _b = useState('md'), fontSize = _b[0], setFontSize = _b[1];
-        var _c = useState('slideshow'), viewMode = _c[0], setViewMode = _c[1]; // slideshow | page | full | edit
-        var _d = useState(DEFAULT_SCRIPT), scriptText = _d[0], setScriptText = _d[1];
-        var _e = useState(DEFAULT_SCRIPT), editorDraft = _e[0], setEditorDraft = _e[1];
+      function gradeLine(id) {
+        var dlg = parsed.dialogues.find(function (x) { return x.id === id; });
+        if (!dlg) return;
+        var txt = (state.draftInputs[id] || '').trim();
+        if (!txt) { showToast('대사를 입력한 뒤 채점해 주세요.'); return; }
+        var score = calcMatchRate(dlg.text, txt);
+        var passed = score >= 70;
+        var old = state.records[id];
+        state.records[id] = {
+          passed: passed || Boolean(old && old.passed),
+          bestScore: Math.max(score, old ? old.bestScore : 0),
+          lastScore: score,
+          lastInput: txt
+        };
+        safeSetStorage(STORAGE_RECORDS, state.records);
+        showToast(passed ? '통과! 일치율 ' + score + '%' : '일치율 ' + score + '% (70% 이상 통과)');
+        render();
+      }
 
-        var _f = useState(['3번 배심원']), selectedRoles = _f[0], setSelectedRoles = _f[1];
-        var _g = useState('all'), dualFilter = _g[0], setDualFilter = _g[1]; // all | first | second
-        var _h = useState(true), rolePanelOpen = _h[0], setRolePanelOpen = _h[1];
+      document.getElementById('app').addEventListener('click', function (e) {
+        var target = e.target.closest('[data-action]');
+        if (!target) return;
+        if (target.classList.contains('modal-backdrop') && e.target !== target) return;
 
-        // Slideshow state
-        var _i = useState(2), cueCount = _i[0], setCueCount = _i[1];
-        var _j = useState('all'), pageMode = _j[0], setPageMode = _j[1]; // all | single | range
-        var _k = useState(2), singlePage = _k[0], setSinglePage = _k[1];
-        var _l = useState(2), rangeStart = _l[0], setRangeStart = _l[1];
-        var _m = useState(58), rangeEnd = _m[0], setRangeEnd = _m[1];
-        var _n = useState(false), hideMyLine = _n[0], setHideMyLine = _n[1];
-        var _o = useState(false), isRevealed = _o[0], setIsRevealed = _o[1];
+        var action = target.getAttribute('data-action');
+        var val = target.getAttribute('data-val');
+        var id = Number(target.getAttribute('data-id'));
 
-        var _p = useState('auto'), speedMode = _p[0], setSpeedMode = _p[1]; // auto | manual
-        var _q = useState('medium'), autoSpeed = _q[0], setAutoSpeed = _q[1]; // slow | medium | fast
-        var _r = useState(5), manualSec = _r[0], setManualSec = _r[1];
-        var _s = useState(false), isPlaying = _s[0], setIsPlaying = _s[1];
-        var _t = useState(0), currentIdx = _t[0], setCurrentIdx = _t[1];
-        var _u = useState(0), remainingSec = _u[0], setRemainingSec = _u[1];
-
-        // Extras
-        var _v = useState([]), bookmarks = _v[0], setBookmarks = _v[1];
-        var _w = useState(false), bookmarkOnly = _w[0], setBookmarkOnly = _w[1];
-        var _x = useState(false), ttsEnabled = _x[0], setTtsEnabled = _x[1];
-        var _y = useState(false), contextOpen = _y[0], setContextOpen = _y[1];
-        var _z = useState(null), shareModalUrl = _z[0], setShareModalUrl = _z[1];
-        var _t1 = useState(null), toast = _t1[0], setToast = _t1[1];
-
-        // Page-by-Page Script view state
-        var _p1 = useState(2), scriptPage = _p1[0], setScriptPage = _p1[1];
-        var _p2 = useState(false), onlyMyPages = _p2[0], setOnlyMyPages = _p2[1];
-        var _p3 = useState({}), revealedIds = _p3[0], setRevealedIds = _p3[1];
-        var _p4 = useState({}), writingIds = _p4[0], setWritingIds = _p4[1];
-        var _p5 = useState({}), draftInputs = _p5[0], setDraftInputs = _p5[1];
-        var _p6 = useState(function () { return safeGetStorage(STORAGE_RECORDS, {}); }), records = _p6[0], setRecords = _p6[1];
-
-        // Full script search
-        var _fs = useState(''), fullSearch = _fs[0], setFullSearch = _fs[1];
-
-        var toastTimerRef = useRef(null);
-        var inputRefs = useRef({});
-
-        var showToast = useCallback(function (msg) {
-          setToast(msg);
-          if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-          toastTimerRef.current = setTimeout(function () { setToast(null); }, 2800);
-        }, []);
-
-        // Sync theme & font
-        useEffect(function () {
-          document.documentElement.setAttribute('data-theme', theme);
-        }, [theme]);
-        useEffect(function () {
-          document.documentElement.setAttribute('data-font', fontSize);
-        }, [fontSize]);
-
-        // Save records safely
-        useEffect(function () {
-          safeSetStorage(STORAGE_RECORDS, records);
-        }, [records]);
-
-        // Restore from URL hash
-        useEffect(function () {
-          try {
-            var hash = window.location.hash || '';
-            if (hash.indexOf('#script=') === 0) {
-              var data = decodeShareState(hash.slice(8));
-              if (data) {
-                if (data.s) { setScriptText(data.s); setEditorDraft(data.s); }
-                if (Array.isArray(data.r) && data.r.length > 0) setSelectedRoles(data.r);
-                if (data.df) setDualFilter(data.df);
-                if (data.vm && ['slideshow', 'page', 'full', 'edit'].indexOf(data.vm) !== -1) setViewMode(data.vm);
-                if (data.vp) setScriptPage(data.vp);
-                if (data.pm) setPageMode(data.pm);
-                if (data.sp) setSinglePage(data.sp);
-                if (data.rs) setRangeStart(data.rs);
-                if (data.re) setRangeEnd(data.re);
-                if (data.cc === 1 || data.cc === 2) setCueCount(data.cc);
-                if (data.sm) setSpeedMode(data.sm);
-                if (data.as) setAutoSpeed(data.as);
-                if (data.ms) setManualSec(data.ms);
-                if (typeof data.hm === 'boolean') setHideMyLine(data.hm);
-                if (data.th) setTheme(data.th);
-                if (data.fs) setFontSize(data.fs);
-                showToast('공유된 리허설 설정을 불러왔습니다.');
+        switch (action) {
+          case 'set-font': state.fontSize = val; render(); break;
+          case 'toggle-theme': state.theme = state.theme === 'dark' ? 'light' : 'dark'; render(); break;
+          case 'share-url': handleShare(); break;
+          case 'set-view':
+            state.isPlaying = false; stopTimer();
+            if (val === 'edit') state.editorDraft = state.scriptText;
+            state.viewMode = val;
+            render();
+            break;
+          case 'toggle-role-panel': state.rolePanelOpen = !state.rolePanelOpen; render(); break;
+          case 'apply-preset':
+            var pr = DUAL_PRESETS.find(function (p) { return p.id === target.getAttribute('data-preset'); });
+            if (pr) {
+              state.isPlaying = false; stopTimer();
+              state.selectedRoles = pr.roles.slice();
+              state.dualFilter = 'all';
+              state.currentIdx = 0;
+              state.isRevealed = false;
+              showToast(pr.label + ' 합본 모드로 전환했습니다.');
+              render();
+            }
+            break;
+          case 'toggle-role':
+            var role = target.getAttribute('data-role');
+            state.isPlaying = false; stopTimer();
+            if (state.selectedRoles.indexOf(role) !== -1) {
+              if (state.selectedRoles.length > 1) {
+                state.selectedRoles = state.selectedRoles.filter(function (r) { return r !== role; });
               }
-            }
-          } catch (e) {}
-        }, [showToast]);
-
-        var parsed = useMemo(function () { return parseScript(scriptText); }, [scriptText]);
-
-        var activeRoles = useMemo(function () {
-          if (selectedRoles.length >= 2) {
-            if (dualFilter === 'first') return [selectedRoles[0]];
-            if (dualFilter === 'second') return [selectedRoles[1]];
-          }
-          return selectedRoles;
-        }, [selectedRoles, dualFilter]);
-
-        var allMyDialogues = useMemo(function () {
-          if (activeRoles.length === 0) return [];
-          return parsed.dialogues.filter(function (d) {
-            return d.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
-          });
-        }, [parsed.dialogues, activeRoles]);
-
-        var myPagesMap = useMemo(function () {
-          var map = {};
-          allMyDialogues.forEach(function (d) {
-            if (d.page != null) map[d.page] = (map[d.page] || 0) + 1;
-          });
-          return map;
-        }, [allMyDialogues]);
-
-        var myPageList = useMemo(function () {
-          return Object.keys(myPagesMap).map(Number).sort(function (a, b) { return a - b; });
-        }, [myPagesMap]);
-
-        var slides = useMemo(function () {
-          return allMyDialogues.filter(function (d) {
-            if (bookmarkOnly && bookmarks.indexOf(d.id) === -1) return false;
-            if (pageMode === 'single') return d.page === singlePage;
-            if (pageMode === 'range') {
-              var lo = Math.min(rangeStart, rangeEnd);
-              var hi = Math.max(rangeStart, rangeEnd);
-              return d.page >= lo && d.page <= hi;
-            }
-            return true;
-          });
-        }, [allMyDialogues, bookmarkOnly, bookmarks, pageMode, singlePage, rangeStart, rangeEnd]);
-
-        useEffect(function () {
-          if (currentIdx >= slides.length) setCurrentIdx(Math.max(0, slides.length - 1));
-        }, [slides.length, currentIdx]);
-
-        var currentSlide = slides[currentIdx] || null;
-
-        var cueData = useMemo(function () {
-          if (!currentSlide) return { cues: [], dirs: [] };
-          var dIdx = currentSlide.dialogueIndex;
-          var cues = [];
-          if (cueCount === 2 && dIdx >= 2) cues.push(parsed.dialogues[dIdx - 2]);
-          if (dIdx >= 1) cues.push(parsed.dialogues[dIdx - 1]);
-          var prevItemIdx = dIdx >= 1 ? parsed.dialogues[dIdx - 1].itemIndex : -1;
-          var dirs = parsed.items.filter(function (it) {
-            return it.type === 'direction' && it.itemIndex > prevItemIdx && it.itemIndex < currentSlide.itemIndex;
-          });
-          return { cues: cues, dirs: dirs };
-        }, [currentSlide, cueCount, parsed.dialogues, parsed.items]);
-
-        var slideDuration = useMemo(function () {
-          if (!currentSlide) return 5;
-          if (speedMode === 'manual') return manualSec;
-          var prof = SPEED_PROFILES[autoSpeed] || SPEED_PROFILES.medium;
-          var len = getSpokenText(currentSlide.text).length;
-          return Math.min(prof.max, Math.round((prof.base + len * prof.perChar) * 10) / 10);
-        }, [currentSlide, speedMode, manualSec, autoSpeed]);
-
-        useEffect(function () {
-          setIsRevealed(false);
-          setRemainingSec(slideDuration);
-        }, [currentIdx, currentSlide ? currentSlide.id : 0, slideDuration]);
-
-        // Safe Cue TTS
-        useEffect(function () {
-          if (!ttsEnabled || !isPlaying || !currentSlide) return;
-          try {
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-            var cue = cueData.cues[cueData.cues.length - 1];
-            if (!cue) return;
-            var cueMine = cue.speakers.some(function (sp) { return selectedRoles.indexOf(sp) !== -1; });
-            if (cueMine) return;
-            var txt = getSpokenText(cue.text);
-            if (!txt) return;
-            var u = new SpeechSynthesisUtterance(txt);
-            u.lang = 'ko-KR';
-            u.rate = autoSpeed === 'fast' ? 1.2 : autoSpeed === 'slow' ? 0.9 : 1.05;
-            window.speechSynthesis.speak(u);
-          } catch (e) {}
-          return function () {
-            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-          };
-        }, [ttsEnabled, isPlaying, currentSlide ? currentSlide.id : 0, cueData.cues, selectedRoles, autoSpeed]);
-
-        // Auto-advance timer
-        useEffect(function () {
-          if (!isPlaying || !currentSlide || viewMode !== 'slideshow') return;
-          var totalMs = slideDuration * 1000;
-          var startTime = Date.now();
-          var timer = setInterval(function () {
-            var elapsed = Date.now() - startTime;
-            var left = Math.max(0, (totalMs - elapsed) / 1000);
-            setRemainingSec(left);
-            if (hideMyLine && elapsed >= totalMs * 0.6) setIsRevealed(true);
-            if (elapsed >= totalMs) {
-              clearInterval(timer);
-              if (currentIdx < slides.length - 1) {
-                setCurrentIdx(function (prev) { return prev + 1; });
-              } else {
-                setIsPlaying(false);
-                showToast('마지막 대사까지 리허설을 완료했습니다!');
-              }
-            }
-          }, 80);
-          return function () { clearInterval(timer); };
-        }, [isPlaying, currentSlide ? currentSlide.id : 0, slideDuration, currentIdx, slides.length, hideMyLine, viewMode, showToast]);
-
-        // Keyboard shortcuts
-        useEffect(function () {
-          function onKey(e) {
-            if (viewMode !== 'slideshow' || contextOpen || shareModalUrl) return;
-            var tag = e.target && e.target.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-            if (e.code === 'Space') {
-              e.preventDefault();
-              setIsPlaying(function (p) { return !p; });
-            } else if (e.code === 'ArrowRight') {
-              e.preventDefault();
-              setCurrentIdx(function (i) { return Math.min(slides.length - 1, i + 1); });
-            } else if (e.code === 'ArrowLeft') {
-              e.preventDefault();
-              setCurrentIdx(function (i) { return Math.max(0, i - 1); });
-            }
-          }
-          window.addEventListener('keydown', onKey);
-          return function () { window.removeEventListener('keydown', onKey); };
-        }, [viewMode, contextOpen, shareModalUrl, slides.length]);
-
-        function toggleRole(role) {
-          setIsPlaying(false);
-          setDualFilter('all');
-          setSelectedRoles(function (prev) {
-            if (prev.indexOf(role) !== -1) {
-              if (prev.length === 1) return prev;
-              return prev.filter(function (r) { return r !== role; });
-            }
-            return prev.concat([role]);
-          });
-          setCurrentIdx(0);
-        }
-
-        function applyPreset(roles) {
-          setIsPlaying(false);
-          setSelectedRoles(roles);
-          setDualFilter('all');
-          setCurrentIdx(0);
-          showToast(roles.join(' + ') + ' 합본 모드로 전환했습니다.');
-        }
-
-        function jumpSlideshowToPage(p) {
-          setIsPlaying(false);
-          if (pageMode === 'single') {
-            setSinglePage(p);
-            setCurrentIdx(0);
-            return;
-          }
-          var idx = slides.findIndex(function (s) { return s.page === p; });
-          if (idx !== -1) {
-            setCurrentIdx(idx);
-          } else {
-            setPageMode('all');
-            var allIdx = allMyDialogues.findIndex(function (s) { return s.page === p; });
-            if (allIdx !== -1) setCurrentIdx(allIdx);
-          }
-        }
-
-        function handleShare() {
-          var payload = {
-            r: selectedRoles,
-            df: dualFilter,
-            vm: viewMode,
-            vp: scriptPage,
-            pm: pageMode,
-            sp: singlePage,
-            rs: rangeStart,
-            re: rangeEnd,
-            cc: cueCount,
-            sm: speedMode,
-            as: autoSpeed,
-            ms: manualSec,
-            hm: hideMyLine,
-            th: theme,
-            fs: fontSize
-          };
-          if (scriptText !== DEFAULT_SCRIPT) payload.s = scriptText;
-          var enc = encodeShareState(payload);
-          var base = window.location.href.split('#')[0];
-          var url = base + '#script=' + enc;
-          try { window.history.replaceState(null, '', '#script=' + enc); } catch (e) {}
-          copyTextSafe(url).then(function (ok) {
-            if (ok) showToast('공유 URL이 복사되었습니다!');
-            else setShareModalUrl(url);
-          });
-        }
-
-        // Page-by-page script data
-        var currentPageItems = useMemo(function () {
-          return parsed.items.filter(function (it) { return it.page === scriptPage; });
-        }, [parsed.items, scriptPage]);
-
-        var currentPageMyLines = useMemo(function () {
-          return currentPageItems.filter(function (it) {
-            return it.type === 'dialogue' && it.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
-          });
-        }, [currentPageItems, activeRoles]);
-
-        var currentPagePassed = useMemo(function () {
-          return currentPageMyLines.filter(function (d) { return records[d.id] && records[d.id].passed; }).length;
-        }, [currentPageMyLines, records]);
-
-        var navPages = onlyMyPages && myPageList.length > 0 ? myPageList : parsed.pages;
-
-        function moveScriptPage(delta) {
-          if (navPages.length === 0) return;
-          var idx = navPages.indexOf(scriptPage);
-          if (idx === -1) {
-            var target = delta > 0
-              ? (navPages.find(function (p) { return p > scriptPage; }) || navPages[navPages.length - 1])
-              : (navPages.slice().reverse().find(function (p) { return p < scriptPage; }) || navPages[0]);
-            setScriptPage(target);
-            return;
-          }
-          setScriptPage(navPages[Math.max(0, Math.min(navPages.length - 1, idx + delta))]);
-        }
-
-        function handleGrade(dlg) {
-          var txt = (draftInputs[dlg.id] || '').trim();
-          if (!txt) {
-            showToast('대사를 입력한 뒤 채점해 주세요.');
-            return;
-          }
-          var score = calcMatchRate(dlg.text, txt);
-          var passed = score >= 70;
-          setRecords(function (prev) {
-            var old = prev[dlg.id];
-            var next = Object.assign({}, prev);
-            next[dlg.id] = {
-              passed: passed || Boolean(old && old.passed),
-              bestScore: Math.max(score, old ? old.bestScore : 0),
-              lastScore: score,
-              lastInput: txt
-            };
-            return next;
-          });
-          if (passed) showToast('통과! 일치율 ' + score + '%');
-          else showToast('일치율 ' + score + '% (70% 이상 통과)');
-        }
-
-        function handleToggleWriteAll() {
-          if (currentPageMyLines.length === 0) {
-            showToast('이 쪽에는 선택한 배역의 대사가 없습니다.');
-            return;
-          }
-          var allOpen = currentPageMyLines.every(function (d) { return writingIds[d.id]; });
-          setWritingIds(function (prev) {
-            var next = Object.assign({}, prev);
-            currentPageMyLines.forEach(function (d) { next[d.id] = !allOpen; });
-            return next;
-          });
-          if (!allOpen) {
-            var first = currentPageMyLines.find(function (d) { return !(records[d.id] && records[d.id].passed); }) || currentPageMyLines[0];
-            if (first) {
-              setTimeout(function () {
-                var el = inputRefs.current[first.id];
-                if (el) {
-                  try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-                  el.focus();
-                }
-              }, 60);
-            }
-          }
-        }
-
-        var allPageRevealed = currentPageMyLines.length > 0 && currentPageMyLines.every(function (d) { return revealedIds[d.id]; });
-
-        function toggleRevealAllPage() {
-          var nextVal = !allPageRevealed;
-          setRevealedIds(function (prev) {
-            var next = Object.assign({}, prev);
-            currentPageMyLines.forEach(function (d) { next[d.id] = nextVal; });
-            return next;
-          });
-        }
-
-        function resetPageRecords() {
-          setRecords(function (prev) {
-            var next = Object.assign({}, prev);
-            currentPageMyLines.forEach(function (d) { delete next[d.id]; });
-            return next;
-          });
-          setDraftInputs(function (prev) {
-            var next = Object.assign({}, prev);
-            currentPageMyLines.forEach(function (d) { delete next[d.id]; });
-            return next;
-          });
-          showToast(scriptPage + '쪽 연습 기록을 초기화했습니다.');
-        }
-
-        // Full script grouped by page
-        var fullGroups = useMemo(function () {
-          var q = fullSearch.trim().toLowerCase();
-          var groups = [];
-          var curP = null, curList = [];
-          parsed.items.forEach(function (it) {
-            if (q) {
-              var ok = it.text.toLowerCase().indexOf(q) !== -1 ||
-                (it.speakerLabel && it.speakerLabel.toLowerCase().indexOf(q) !== -1) ||
-                (it.page + '쪽').indexOf(q) !== -1;
-              if (!ok) return;
-            }
-            if (it.page !== curP) {
-              if (curList.length > 0) groups.push({ page: curP, items: curList });
-              curP = it.page;
-              curList = [it];
             } else {
-              curList.push(it);
+              state.selectedRoles = state.selectedRoles.concat([role]);
             }
-          });
-          if (curList.length > 0) groups.push({ page: curP, items: curList });
-          return groups;
-        }, [parsed.items, fullSearch]);
+            state.currentIdx = 0;
+            state.isRevealed = false;
+            render();
+            break;
+          case 'set-dual-filter': state.dualFilter = val; state.currentIdx = 0; state.isRevealed = false; render(); break;
+          case 'set-page-mode':
+            state.isPlaying = false; stopTimer();
+            state.pageMode = val;
+            state.currentIdx = 0;
+            state.isRevealed = false;
+            var d0 = getDerived();
+            if (val === 'single' && d0.myPageList.length > 0 && d0.myPageList.indexOf(state.singlePage) === -1) {
+              state.singlePage = d0.myPageList[0];
+            }
+            render();
+            break;
+          case 'set-cue': state.cueCount = Number(val); render(); break;
+          case 'toggle-hide': state.hideMyLine = !state.hideMyLine; state.isRevealed = false; render(); if (state.isPlaying) startTimerIfPlaying(); break;
+          case 'set-reveal-timing': state.revealTiming = val; state.isRevealed = false; render(); if (state.isPlaying) startTimerIfPlaying(); break;
+          case 'toggle-bm-only': state.bookmarkOnly = !state.bookmarkOnly; state.currentIdx = 0; render(); break;
+          case 'toggle-tts': state.ttsEnabled = !state.ttsEnabled; render(); break;
+          case 'toggle-bookmark':
+            if (state.bookmarks.indexOf(id) !== -1) state.bookmarks = state.bookmarks.filter(function (x) { return x !== id; });
+            else state.bookmarks = state.bookmarks.concat([id]);
+            render();
+            break;
+          case 'toggle-reveal':
+            if (state.hideMyLine) { state.isRevealed = !state.isRevealed; renderSlideCardOnly(); }
+            break;
+          case 'slide-reset': state.isPlaying = false; stopTimer(); state.currentIdx = 0; state.isRevealed = false; render(); break;
+          case 'slide-prev':
+            if (state.currentIdx > 0) {
+              state.currentIdx -= 1; state.isRevealed = false; lastTtsSlideId = null;
+              render(); if (state.isPlaying) startTimerIfPlaying();
+            }
+            break;
+          case 'slide-next':
+            var dn = getDerived();
+            if (state.currentIdx < dn.slides.length - 1) {
+              state.currentIdx += 1; state.isRevealed = false; lastTtsSlideId = null;
+              render(); if (state.isPlaying) startTimerIfPlaying();
+            }
+            break;
+          case 'slide-play':
+            state.isPlaying = !state.isPlaying;
+            lastTtsSlideId = null;
+            render();
+            if (state.isPlaying) startTimerIfPlaying(); else stopTimer();
+            break;
+          case 'set-speed-mode': state.speedMode = val; render(); if (state.isPlaying) startTimerIfPlaying(); break;
+          case 'set-auto-speed': state.autoSpeed = val; render(); if (state.isPlaying) startTimerIfPlaying(); break;
+          case 'open-context': state.contextOpen = true; render(); break;
+          case 'open-search':
+            state.searchOpen = true; render();
+            setTimeout(function () { var el = document.getElementById('quick-search-input'); if (el) el.focus(); }, 30);
+            break;
+          case 'search-jump':
+            state.currentIdx = Number(target.getAttribute('data-idx'));
+            state.searchOpen = false;
+            state.isRevealed = false;
+            render();
+            if (state.isPlaying) startTimerIfPlaying();
+            break;
+          case 'close-modals':
+            state.contextOpen = false; state.searchOpen = false; state.shareModalUrl = null; render(); break;
 
-        // Consecutive badge check
-        var immediateCue = cueData.cues[cueData.cues.length - 1] || null;
-        var consecLabel = null;
-        if (immediateCue && currentSlide) {
-          var cueIsMine = immediateCue.speakers.some(function (sp) { return selectedRoles.indexOf(sp) !== -1; });
-          if (cueIsMine) {
-            consecLabel = immediateCue.speakerLabel === currentSlide.speakerLabel
-              ? '연속 대사 · 동일 배역'
-              : '연속 대사 · 내 다른 배역';
-          }
+          // 쪽별 대본 보기 액션
+          case 'page-move':
+            var delta = Number(target.getAttribute('data-delta'));
+            var dp = getDerived();
+            var navP = state.onlyMyPages && dp.myPageList.length > 0 ? dp.myPageList : parsed.pages;
+            if (navP.length > 0) {
+              var idxP = navP.indexOf(state.scriptPage);
+              if (idxP === -1) {
+                state.scriptPage = delta > 0
+                  ? (navP.find(function (p) { return p > state.scriptPage; }) || navP[navP.length - 1])
+                  : (navP.slice().reverse().find(function (p) { return p < state.scriptPage; }) || navP[0]);
+              } else {
+                state.scriptPage = navP[Math.max(0, Math.min(navP.length - 1, idxP + delta))];
+              }
+              render();
+            }
+            break;
+          case 'page-toggle-rev':
+            state.revealedIds[id] = !state.revealedIds[id]; render(); break;
+          case 'page-toggle-wrt':
+            state.writingIds[id] = !state.writingIds[id];
+            if (state.writingIds[id] && state.draftInputs[id] === undefined && state.records[id] && state.records[id].lastInput) {
+              state.draftInputs[id] = state.records[id].lastInput;
+            }
+            render();
+            if (state.writingIds[id]) {
+              setTimeout(function () { var el = document.getElementById('write-input-' + id); if (el) el.focus(); }, 30);
+            }
+            break;
+          case 'page-grade': gradeLine(id); break;
+          case 'page-write-all':
+            var dpw = getDerived();
+            var myL = parsed.items.filter(function (it) {
+              return it.page === state.scriptPage && it.type === 'dialogue' && it.speakers.some(function (sp) { return dpw.activeRoles.indexOf(sp) !== -1; });
+            });
+            if (myL.length === 0) { showToast('이 쪽에는 선택한 배역의 대사가 없습니다.'); break; }
+            var allOpen = myL.every(function (x) { return state.writingIds[x.id]; });
+            myL.forEach(function (x) { state.writingIds[x.id] = !allOpen; });
+            render();
+            if (!allOpen) {
+              var first = myL.find(function (x) { return !(state.records[x.id] && state.records[x.id].passed); }) || myL[0];
+              setTimeout(function () {
+                var el = document.getElementById('write-input-' + first.id);
+                if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} el.focus(); }
+              }, 40);
+            }
+            break;
+          case 'page-reveal-all':
+            var dpr = getDerived();
+            var myLr = parsed.items.filter(function (it) {
+              return it.page === state.scriptPage && it.type === 'dialogue' && it.speakers.some(function (sp) { return dpr.activeRoles.indexOf(sp) !== -1; });
+            });
+            var nextRev = !myLr.every(function (x) { return state.revealedIds[x.id]; });
+            myLr.forEach(function (x) { state.revealedIds[x.id] = nextRev; });
+            render();
+            break;
+          case 'page-reset-rec':
+            var dpx = getDerived();
+            parsed.items.forEach(function (it) {
+              if (it.page === state.scriptPage && it.type === 'dialogue' && it.speakers.some(function (sp) { return dpx.activeRoles.indexOf(sp) !== -1; })) {
+                delete state.records[it.id];
+                delete state.draftInputs[it.id];
+              }
+            });
+            safeSetStorage(STORAGE_RECORDS, state.records);
+            showToast(state.scriptPage + '쪽 연습 기록을 초기화했습니다.');
+            render();
+            break;
+
+          // 전체 대본 보기 액션
+          case 'full-go-page':
+            state.scriptPage = Number(target.getAttribute('data-page'));
+            state.viewMode = 'page';
+            render();
+            break;
+          case 'full-go-slide':
+            state.pageMode = 'single';
+            state.singlePage = Number(target.getAttribute('data-page'));
+            state.currentIdx = 0;
+            state.isRevealed = false;
+            state.viewMode = 'slideshow';
+            render();
+            break;
+
+          // 대본 편집기 액션
+          case 'edit-restore':
+            state.editorDraft = DEFAULT_SCRIPT;
+            showToast('원본 대본으로 복원했습니다. [적용하기]를 눌러 반영하세요.');
+            render();
+            break;
+          case 'edit-apply':
+            state.scriptText = state.editorDraft;
+            parsed = parseScript(state.scriptText);
+            state.currentIdx = 0;
+            state.isRevealed = false;
+            state.viewMode = 'slideshow';
+            showToast('수정한 대본이 반영되었습니다.');
+            render();
+            break;
         }
+      });
 
-        var progressPct = slides.length > 0 ? Math.round(((currentIdx + 1) / slides.length) * 100) : 0;
-        var countdownPct = slideDuration > 0 ? Math.max(0, Math.min(100, (remainingSec / slideDuration) * 100)) : 0;
+      document.getElementById('app').addEventListener('change', function (e) {
+        var target = e.target;
+        var action = target.getAttribute('data-action');
+        if (!action) return;
+        if (action === 'set-single-page') { state.singlePage = Number(target.value); state.currentIdx = 0; state.isRevealed = false; render(); }
+        else if (action === 'set-range-start') { state.rangeStart = Number(target.value); state.currentIdx = 0; state.isRevealed = false; render(); }
+        else if (action === 'set-range-end') { state.rangeEnd = Number(target.value); state.currentIdx = 0; state.isRevealed = false; render(); }
+        else if (action === 'jump-page') {
+          var p = Number(target.value);
+          state.isPlaying = false; stopTimer();
+          var dj = getDerived();
+          if (state.pageMode === 'single') { state.singlePage = p; state.currentIdx = 0; }
+          else {
+            var idx = dj.slides.findIndex(function (s) { return s.page === p; });
+            if (idx !== -1) state.currentIdx = idx;
+            else {
+              state.pageMode = 'all';
+              var allIdx = dj.allMyDialogues.findIndex(function (s) { return s.page === p; });
+              if (allIdx !== -1) state.currentIdx = allIdx;
+            }
+          }
+          state.isRevealed = false;
+          render();
+        }
+        else if (action === 'page-select') { state.scriptPage = Number(target.value); render(); }
+        else if (action === 'page-only-mine') { state.onlyMyPages = target.checked; render(); }
+      });
 
-        // Context items
-        var contextItems = useMemo(function () {
-          if (!currentSlide) return [];
-          var s = Math.max(0, currentSlide.itemIndex - 6);
-          var e = Math.min(parsed.items.length, currentSlide.itemIndex + 7);
-          return parsed.items.slice(s, e);
-        }, [currentSlide, parsed.items]);
+      document.getElementById('app').addEventListener('input', function (e) {
+        var target = e.target;
+        var action = target.getAttribute('data-action');
+        if (!action) return;
+        if (action === 'set-manual-sec') {
+          state.manualSec = Number(target.value);
+          render();
+          if (state.isPlaying) startTimerIfPlaying();
+        } else if (action === 'page-draft') {
+          state.draftInputs[Number(target.getAttribute('data-id'))] = target.value;
+        } else if (action === 'edit-draft') {
+          state.editorDraft = target.value;
+        } else if (action === 'full-search') {
+          state.fullSearch = target.value;
+          var pos = target.selectionStart;
+          render();
+          var el = document.getElementById('full-search-input');
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+        } else if (action === 'quick-search') {
+          state.searchQuery = target.value;
+          var qpos = target.selectionStart;
+          render();
+          var qel = document.getElementById('quick-search-input');
+          if (qel) { qel.focus(); try { qel.setSelectionRange(qpos, qpos); } catch (err) {} }
+        }
+      });
 
-        // ================= RENDER =================
-        return h('div', { className: 'app-shell' },
-          // Top Header
-          h('header', { className: 'topbar' },
-            h('div', { className: 'topbar-inner' },
-              h('div', { className: 'topbar-row' },
-                h('div', { className: 'brand' },
-                  h('div', { className: 'brand-logo' }, '12'),
-                  h('div', null,
-                    h('div', { className: 'brand-title' }, '12인의 성난 사람들 대본 연습실'),
-                    h('div', { className: 'brand-sub' }, '총 ' + parsed.pages.length + '쪽 · ' + parsed.roles.length + '배역 · ' + parsed.dialogues.length + '대사')
-                  )
-                ),
-                h('div', { className: 'util-group' },
-                  h('div', { className: 'seg-group' },
-                    [{ k: 'sm', l: '작게' }, { k: 'md', l: '보통' }, { k: 'lg', l: '크게' }].map(function (f) {
-                      return h('button', {
-                        key: f.k,
-                        className: 'seg-btn' + (fontSize === f.k ? ' active' : ''),
-                        onClick: function () { setFontSize(f.k); }
-                      }, f.l);
-                    })
-                  ),
-                  h('button', {
-                    className: 'btn-soft',
-                    onClick: function () { setTheme(theme === 'dark' ? 'light' : 'dark'); }
-                  }, theme === 'dark' ? '☀️ 라이트' : '🌙 다크'),
-                  h('button', { className: 'btn-primary', onClick: handleShare }, '🔗 공유 URL')
-                )
-              ),
-              h('nav', { className: 'nav-tabs' },
-                [
-                  { k: 'slideshow', l: '슬라이드쇼 리허설' },
-                  { k: 'page', l: '쪽별 대본 보기' },
-                  { k: 'full', l: '전체 대본 보기' },
-                  { k: 'edit', l: '대본 편집' }
-                ].map(function (t) {
-                  return h('button', {
-                    key: t.k,
-                    className: 'nav-tab' + (viewMode === t.k ? ' active' : ''),
-                    onClick: function () {
-                      setIsPlaying(false);
-                      if (t.k === 'edit') setEditorDraft(scriptText);
-                      setViewMode(t.k);
-                    }
-                  }, t.l);
-                })
-              )
-            )
-          ),
+      document.getElementById('app').addEventListener('keydown', function (e) {
+        if (e.target && e.target.getAttribute('data-action') === 'page-draft' && e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          gradeLine(Number(e.target.getAttribute('data-id')));
+        }
+      });
 
-          // Main Content
-          h('main', { className: 'main' },
-            // Role & Dual-Role Selector (visible on slideshow, page, full)
-            viewMode !== 'edit' && h('section', { className: 'card' },
-              h('div', { className: 'card-header' },
-                h('div', { className: 'flex-row' },
-                  h('span', { className: 'section-label' }, '내 배역 선택'),
-                  h('span', { className: 'small muted' }, selectedRoles.join(' + '))
-                ),
-                h('button', {
-                  className: 'btn-pill btn-soft',
-                  onClick: function () { setRolePanelOpen(function (o) { return !o; }); }
-                }, rolePanelOpen ? '접기 ▲' : '배역 변경 ▼')
-              ),
-              rolePanelOpen && h('div', { style: { marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '10px' } },
-                // 1인 2역 합본 프리셋
-                h('div', { className: 'chip-wrap' },
-                  DUAL_PRESETS.map(function (pr) {
-                    var active = selectedRoles.length === pr.roles.length && pr.roles.every(function (r) { return selectedRoles.indexOf(r) !== -1; });
-                    return h('button', {
-                      key: pr.id,
-                      className: active ? 'btn-accent' : 'btn-soft',
-                      onClick: function () { applyPreset(pr.roles); }
-                    }, '🎭 ' + pr.label);
-                  })
-                ),
-                // 개별 배역 칩
-                h('div', { className: 'chip-wrap' },
-                  parsed.roles.map(function (role) {
-                    var sel = selectedRoles.indexOf(role) !== -1;
-                    return h('button', {
-                      key: role,
-                      className: 'role-chip' + (sel ? ' selected' : ''),
-                      onClick: function () { toggleRole(role); }
-                    },
-                      h('span', { className: 'role-dot', style: { background: getRoleHex(role) } }),
-                      h('span', null, role),
-                      h('span', { className: 'small muted' }, parsed.roleCounts[role])
-                    );
-                  })
-                ),
-                // 2개 이상 선택 시 파트 필터
-                selectedRoles.length >= 2 && h('div', { className: 'flex-row', style: { paddingTop: '6px', borderTop: '1px solid var(--border)' } },
-                  h('span', { className: 'small muted', style: { fontWeight: 700 } }, '합본 파트:'),
-                  [
-                    { k: 'all', l: '합본 전체 보기' },
-                    { k: 'first', l: selectedRoles[0] + '만' },
-                    { k: 'second', l: selectedRoles[1] + '만' }
-                  ].map(function (f) {
-                    return h('button', {
-                      key: f.k,
-                      className: 'btn-pill ' + (dualFilter === f.k ? 'btn-primary' : 'btn-soft'),
-                      onClick: function () { setDualFilter(f.k); setCurrentIdx(0); }
-                    }, f.l);
-                  })
-                )
-              )
-            ),
+      window.addEventListener('keydown', function (e) {
+        if (state.viewMode !== 'slideshow' || state.contextOpen || state.searchOpen || state.shareModalUrl) return;
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        var d = getDerived();
+        if (e.code === 'Space') {
+          e.preventDefault();
+          state.isPlaying = !state.isPlaying;
+          lastTtsSlideId = null;
+          render();
+          if (state.isPlaying) startTimerIfPlaying(); else stopTimer();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          if (state.currentIdx < d.slides.length - 1) {
+            state.currentIdx += 1; state.isRevealed = false; lastTtsSlideId = null;
+            render(); if (state.isPlaying) startTimerIfPlaying();
+          }
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          if (state.currentIdx > 0) {
+            state.currentIdx -= 1; state.isRevealed = false; lastTtsSlideId = null;
+            render(); if (state.isPlaying) startTimerIfPlaying();
+          }
+        } else if ((e.code === 'Enter' || e.code === 'KeyR') && state.hideMyLine) {
+          e.preventDefault();
+          state.isRevealed = !state.isRevealed;
+          renderSlideCardOnly();
+        }
+      });
 
-            // ==================== 1. 슬라이드쇼 리허설 ====================
-            viewMode === 'slideshow' && h(React.Fragment, null,
-              // 리허설 옵션 바
-              h('section', { className: 'card', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-                h('div', { className: 'flex-between' },
-                  // 쪽수 필터
-                  h('div', { className: 'flex-row' },
-                    h('div', { className: 'seg-group' },
-                      [{ k: 'all', l: '전체 대본' }, { k: 'single', l: '특정 1쪽' }, { k: 'range', l: '쪽수 구간' }].map(function (m) {
-                        return h('button', {
-                          key: m.k,
-                          className: 'seg-btn' + (pageMode === m.k ? ' active-primary' : ''),
-                          onClick: function () {
-                            setPageMode(m.k);
-                            setCurrentIdx(0);
-                            if (m.k === 'single' && myPageList.length > 0 && myPageList.indexOf(singlePage) === -1) {
-                              setSinglePage(myPageList[0]);
-                            }
-                          }
-                        }, m.l);
-                      })
-                    ),
-                    pageMode === 'single' && h('select', {
-                      value: singlePage,
-                      onChange: function (e) { setSinglePage(Number(e.target.value)); setCurrentIdx(0); }
-                    }, parsed.pages.map(function (p) {
-                      return h('option', { key: p, value: p }, p + '쪽 (내 대사 ' + (myPagesMap[p] || 0) + ')');
-                    })),
-                    pageMode === 'range' && h('div', { className: 'flex-row' },
-                      h('select', {
-                        value: rangeStart,
-                        onChange: function (e) { setRangeStart(Number(e.target.value)); setCurrentIdx(0); }
-                      }, parsed.pages.map(function (p) { return h('option', { key: p, value: p }, p + '쪽'); })),
-                      h('span', { className: 'muted' }, '~'),
-                      h('select', {
-                        value: rangeEnd,
-                        onChange: function (e) { setRangeEnd(Number(e.target.value)); setCurrentIdx(0); }
-                      }, parsed.pages.map(function (p) { return h('option', { key: p, value: p }, p + '쪽'); }))
-                    )
-                  ),
-                  // Cue & 암기 & 북마크 & TTS
-                  h('div', { className: 'flex-row' },
-                    h('div', { className: 'seg-group' },
-                      h('button', { className: 'seg-btn' + (cueCount === 1 ? ' active' : ''), onClick: function () { setCueCount(1); } }, '직전 1개'),
-                      h('button', { className: 'seg-btn' + (cueCount === 2 ? ' active' : ''), onClick: function () { setCueCount(2); } }, '직전 2개')
-                    ),
-                    h('button', {
-                      className: hideMyLine ? 'btn-danger' : 'btn-soft',
-                      onClick: function () { setHideMyLine(function (v) { return !v; }); setIsRevealed(false); }
-                    }, hideMyLine ? '🙈 가리기 ON' : '👁️ 내 대사 가리기'),
-                    h('button', {
-                      className: bookmarkOnly ? 'btn-accent' : 'btn-soft',
-                      onClick: function () { setBookmarkOnly(function (v) { return !v; }); setCurrentIdx(0); }
-                    }, '⭐ 북마크 (' + bookmarks.length + ')'),
-                    h('button', {
-                      className: ttsEnabled ? 'btn-primary' : 'btn-soft',
-                      onClick: function () { setTtsEnabled(function (v) { return !v; }); }
-                    }, ttsEnabled ? '🔊 음성 ON' : '🔇 음성')
-                  )
-                )
-              ),
-
-              // 슬라이드 메인 카드
-              currentSlide ? h('section', { className: 'card slide-card' },
-                h('div', { className: 'slide-meta' },
-                  h('div', { className: 'flex-row' },
-                    h('span', { className: 'page-badge' }, '원본 ' + currentSlide.page + '쪽'),
-                    h('span', { className: 'small', style: { fontWeight: 700 } }, (currentIdx + 1) + ' / ' + slides.length + ' (' + progressPct + '%)'),
-                    consecLabel && h('span', { className: 'consec-badge' }, '⚡ ' + consecLabel)
-                  ),
-                  h('div', { className: 'flex-row' },
-                    myPageList.length > 0 && h('select', {
-                      value: currentSlide.page,
-                      onChange: function (e) { jumpSlideshowToPage(Number(e.target.value)); },
-                      style: { padding: '5px 8px', fontSize: '12px' }
-                    }, myPageList.map(function (p) {
-                      return h('option', { key: p, value: p }, p + '쪽 이동 (' + myPagesMap[p] + ')');
-                    })),
-                    h('button', {
-                      className: 'btn-pill ' + (bookmarks.indexOf(currentSlide.id) !== -1 ? 'btn-accent' : 'btn-soft'),
-                      onClick: function () {
-                        setBookmarks(function (prev) {
-                          return prev.indexOf(currentSlide.id) !== -1
-                            ? prev.filter(function (id) { return id !== currentSlide.id; })
-                            : prev.concat([currentSlide.id]);
-                        });
-                      }
-                    }, bookmarks.indexOf(currentSlide.id) !== -1 ? '★ 저장됨' : '☆ 북마크'),
-                    h('button', { className: 'btn-pill btn-soft', onClick: function () { setContextOpen(true); } }, '📄 문맥')
-                  )
-                ),
-                h('div', { className: 'gauge-track' },
-                  h('div', { className: 'gauge-fill', style: { width: (isPlaying ? countdownPct : 100) + '%' } })
-                ),
-                h('div', { className: 'slide-body' },
-                  // Cue Lines
-                  h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-                    h('div', { className: 'flex-between small muted' },
-                      h('span', { style: { fontWeight: 700 } }, '직전 대사 (Cue Line)'),
-                      h('span', null, '유지 시간: ' + slideDuration.toFixed(1) + '초')
-                    ),
-                    cueData.cues.length === 0
-                      ? h('div', { className: 'cue-box muted', style: { fontStyle: 'italic' } }, '첫 대사입니다.')
-                      : cueData.cues.map(function (cue, idx) {
-                          var isImm = idx === cueData.cues.length - 1;
-                          return h('div', { key: cue.id, className: 'cue-box' + (!isImm ? ' prev2' : '') },
-                            h('div', { className: 'flex-row', style: { marginBottom: '4px' } },
-                              h('span', { className: 'role-badge', style: roleBadgeStyle(cue.speakers[0]) }, cue.speakerLabel),
-                              h('span', { className: 'small muted' }, (cueCount === 2 && !isImm ? '전전 대사' : '직전 대사') + ' · ' + cue.page + '쪽')
-                            ),
-                            h('div', { style: { whiteSpace: 'pre-line' } }, renderFormattedText(cue.text))
-                          );
-                        }),
-                    cueData.dirs.map(function (dir) {
-                      return h('div', { key: dir.id, className: 'dir-box' }, '* ' + dir.text + ' *');
-                    })
-                  ),
-                  // My Line
-                  h('div', {
-                    className: 'my-line-box',
-                    onClick: function () { if (hideMyLine) setIsRevealed(function (r) { return !r; }); }
-                  },
-                    h('div', { className: 'flex-between', style: { marginBottom: '12px' } },
-                      h('div', { className: 'flex-row' },
-                        currentSlide.speakers.map(function (sp) {
-                          return h('span', { key: sp, className: 'role-badge', style: roleBadgeStyle(sp) }, '🎤 ' + sp);
-                        }),
-                        currentSlide.speakers.length > 1 && h('span', { className: 'small', style: { color: 'var(--accent)', fontWeight: 700 } }, '(동시 대사)')
-                      ),
-                      hideMyLine && h('span', { className: 'small muted' }, isRevealed ? '탭하여 가리기' : '탭하여 확인')
-                    ),
-                    h('div', { className: 'my-line-text' + (hideMyLine && !isRevealed ? ' blurred' : '') },
-                      renderFormattedText(currentSlide.text)
-                    )
-                  )
-                )
-              ) : h('section', { className: 'card', style: { textAlign: 'center', padding: '36px 16px' } },
-                h('div', { style: { fontWeight: 800, marginBottom: '6px' } }, '선택한 조건에 해당하는 대사가 없습니다.'),
-                h('div', { className: 'small muted' }, '쪽수 구간이나 북마크 필터, 선택한 배역을 확인해 주세요.')
-              ),
-
-              // 재생 컨트롤 & 속도 설정
-              h('section', { className: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
-                h('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
-                  h('div', { className: 'flex-between small' },
-                    h('span', { className: 'muted' }, '진행: ' + (slides.length > 0 ? currentIdx + 1 : 0) + ' / ' + slides.length + ' (' + progressPct + '%)'),
-                    h('span', { style: { fontWeight: 800, color: isPlaying ? 'var(--accent)' : 'var(--text-muted)' } },
-                      isPlaying ? '다음까지 ' + remainingSec.toFixed(1) + '초' : '대기 중 (' + slideDuration.toFixed(1) + '초)'
-                    )
-                  ),
-                  h('div', { className: 'progress-track' },
-                    h('div', { className: 'progress-fill', style: { width: progressPct + '%' } })
-                  )
-                ),
-                h('div', { className: 'controls-row' },
-                  h('div', { className: 'controls-btns' },
-                    h('button', { onClick: function () { setIsPlaying(false); setCurrentIdx(0); } }, '⏮ 처음'),
-                    h('button', { disabled: currentIdx <= 0, onClick: function () { setCurrentIdx(function (i) { return Math.max(0, i - 1); }); } }, '◀ 이전'),
-                    h('button', {
-                      className: isPlaying ? 'btn-danger' : 'btn-accent',
-                      disabled: slides.length === 0,
-                      onClick: function () { setIsPlaying(function (p) { return !p; }); }
-                    }, isPlaying ? '⏸ 일시정지' : '▶ 자동 재생'),
-                    h('button', { disabled: currentIdx >= slides.length - 1, onClick: function () { setCurrentIdx(function (i) { return Math.min(slides.length - 1, i + 1); }); } }, '다음 ▶')
-                  ),
-                  h('div', { className: 'controls-btns' },
-                    h('div', { className: 'seg-group' },
-                      h('button', { className: 'seg-btn' + (speedMode === 'auto' ? ' active-primary' : ''), onClick: function () { setSpeedMode('auto'); } }, '자동 속도'),
-                      h('button', { className: 'seg-btn' + (speedMode === 'manual' ? ' active-primary' : ''), onClick: function () { setSpeedMode('manual'); } }, '수동 간격')
-                    ),
-                    speedMode === 'auto'
-                      ? h('div', { className: 'seg-group' },
-                          ['slow', 'medium', 'fast'].map(function (lvl) {
-                            return h('button', {
-                              key: lvl,
-                              className: 'seg-btn' + (autoSpeed === lvl ? ' active' : ''),
-                              onClick: function () { setAutoSpeed(lvl); }
-                            }, SPEED_PROFILES[lvl].label);
-                          })
-                        )
-                      : h('div', { className: 'flex-row' },
-                          h('input', {
-                            type: 'range', min: 2, max: 15, step: 0.5, value: manualSec,
-                            onChange: function (e) { setManualSec(Number(e.target.value)); },
-                            style: { width: '100px' }
-                          }),
-                          h('span', { className: 'small', style: { fontWeight: 800 } }, manualSec + '초')
-                        )
-                  )
-                )
-              )
-            ),
-
-            // ==================== 2. 쪽별 대본 보기 ====================
-            viewMode === 'page' && h('section', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-              h('div', { className: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
-                h('div', { className: 'flex-between' },
-                  h('h2', { style: { margin: 0, fontSize: '18px', fontWeight: 900 } }, '쪽별 대본'),
-                  h('div', { className: 'page-nav' },
-                    h('button', {
-                      className: 'page-nav-btn btn-soft',
-                      disabled: navPages.length === 0 || scriptPage <= navPages[0],
-                      onClick: function () { moveScriptPage(-1); }
-                    }, '‹'),
-                    h('select', {
-                      value: scriptPage,
-                      onChange: function (e) { setScriptPage(Number(e.target.value)); }
-                    }, parsed.pages.map(function (p) {
-                      return h('option', { key: p, value: p }, '원본 ' + p + '쪽 (내 대사 ' + (myPagesMap[p] || 0) + ')');
-                    })),
-                    h('button', {
-                      className: 'page-nav-btn btn-soft',
-                      disabled: navPages.length === 0 || scriptPage >= navPages[navPages.length - 1],
-                      onClick: function () { moveScriptPage(1); }
-                    }, '›')
-                  )
-                ),
-                h('div', { className: 'small muted' }, '정답을 바로 보거나, 쓰기를 눌러 기억한 대사를 적어보세요.'),
-                h('button', { className: 'full-width-btn btn-soft', onClick: handleToggleWriteAll }, '외워서 쓰기'),
-                h('div', { className: 'flex-between' },
-                  h('div', { className: 'flex-row' },
-                    h('span', { className: currentPageMyLines.length > 0 && currentPagePassed === currentPageMyLines.length ? 'pass-badge' : 'btn-pill', style: { border: '1px solid var(--border)' } },
-                      '이 쪽 통과 ' + currentPagePassed + ' / ' + currentPageMyLines.length
-                    ),
-                    h('label', { className: 'flex-row small muted', style: { cursor: 'pointer' } },
-                      h('input', {
-                        type: 'checkbox', checked: onlyMyPages,
-                        onChange: function (e) { setOnlyMyPages(e.target.checked); }
-                      }),
-                      '내 대사 있는 쪽만 이동'
-                    )
-                  ),
-                  h('div', { className: 'flex-row' },
-                    h('button', { className: 'btn-pill btn-soft', disabled: currentPageMyLines.length === 0, onClick: toggleRevealAllPage }, allPageRevealed ? '정답 모두 가리기' : '정답 모두 보기'),
-                    h('button', { className: 'btn-pill btn-soft', disabled: currentPageMyLines.length === 0, onClick: resetPageRecords }, '이 쪽 기록 초기화')
-                  )
-                ),
-                h('hr', { style: { border: 'none', borderTop: '1px solid var(--border)', margin: '2px 0' } }),
-                // 본문
-                currentPageItems.length === 0
-                  ? h('div', { className: 'muted', style: { textAlign: 'center', padding: '24px' } }, '이 쪽에 대본 내용이 없습니다.')
-                  : currentPageItems.map(function (it) {
-                      if (it.type === 'direction') {
-                        return h('div', { key: it.id, className: 'script-dir' }, '* ' + it.text + ' *');
-                      }
-                      var isMine = it.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
-                      if (!isMine) {
-                        return h('div', { key: it.id, className: 'script-line' },
-                          h('strong', null, it.speakerLabel + ' : '),
-                          h('span', { style: { whiteSpace: 'pre-line' } }, renderFormattedText(it.text))
-                        );
-                      }
-                      var rev = Boolean(revealedIds[it.id]);
-                      var wrt = Boolean(writingIds[it.id]);
-                      var rec = records[it.id];
-                      return h('div', { key: it.id, className: 'my-script-card' + (rec && rec.passed ? ' passed' : '') },
-                        h('div', { className: 'flex-row' },
-                          selectedRoles.length >= 2
-                            ? h('span', { className: 'flex-row', style: { gap: '4px' } },
-                                it.speakers.map(function (sp) {
-                                  return h('span', { key: sp, className: 'role-badge', style: roleBadgeStyle(sp) }, sp);
-                                }),
-                                h('strong', null, ':')
-                              )
-                            : h('strong', { style: { color: 'var(--accent)' } }, it.speakerLabel + ' :'),
-                          h('button', {
-                            className: 'btn-pill ' + (rev ? 'btn-primary' : 'btn-soft'),
-                            onClick: function () { setRevealedIds(function (p) { var n = Object.assign({}, p); n[it.id] = !n[it.id]; return n; }); }
-                          }, rev ? '정답 숨기기' : '정답 보기'),
-                          h('button', {
-                            className: 'btn-pill ' + (wrt ? 'btn-accent' : 'btn-soft'),
-                            onClick: function () {
-                              setWritingIds(function (p) { var n = Object.assign({}, p); n[it.id] = !n[it.id]; return n; });
-                              if (draftInputs[it.id] === undefined && rec && rec.lastInput) {
-                                setDraftInputs(function (p) { var n = Object.assign({}, p); n[it.id] = rec.lastInput; return n; });
-                              }
-                            }
-                          }, '쓰기'),
-                          rec && h('span', { className: rec.passed ? 'pass-badge' : 'fail-badge' },
-                            rec.passed ? '통과 ✓ (' + rec.bestScore + '%)' : '다시 도전 (' + rec.lastScore + '%)'
-                          )
-                        ),
-                        rev && h('div', { className: 'answer-box' }, renderFormattedText(it.text)),
-                        wrt && h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-                          h('div', { className: 'write-row' },
-                            h('textarea', {
-                              ref: function (el) { inputRefs.current[it.id] = el; },
-                              placeholder: '기억한 대사를 적고 채점하기를 누르세요 (Enter 채점)',
-                              value: draftInputs[it.id] || '',
-                              onChange: function (e) {
-                                var v = e.target.value;
-                                setDraftInputs(function (p) { var n = Object.assign({}, p); n[it.id] = v; return n; });
-                              },
-                              onKeyDown: function (e) {
-                                if (e.key === 'Enter' && !e.shiftKey) {
-                                  e.preventDefault();
-                                  handleGrade(it);
-                                }
-                              }
-                            }),
-                            h('button', { className: 'btn-primary', onClick: function () { handleGrade(it); } }, '채점하기')
-                          ),
-                          rec && !rec.passed && h('div', { className: 'grade-feedback' },
-                            h('div', { style: { fontWeight: 800, marginBottom: '4px' } }, '일치율 ' + rec.lastScore + '% (70% 이상 통과) — 원문 비교:'),
-                            h('div', { style: { whiteSpace: 'pre-line' } }, renderFormattedText(it.text))
-                          )
-                        )
-                      );
-                    })
-              ),
-              h('div', { className: 'small muted', style: { padding: '0 6px' } },
-                '띄어쓰기와 문장부호는 제외하고, 대사 일치율이 70% 이상이면 통과해요. 연습 기록은 현재 브라우저에 저장돼요.'
-              )
-            ),
-
-            // ==================== 3. 전체 대본 보기 ====================
-            viewMode === 'full' && h('section', { className: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
-              h('div', { className: 'flex-between' },
-                h('h2', { style: { margin: 0, fontSize: '17px', fontWeight: 900 } }, '전체 대본 보기 (2쪽 ~ 58쪽)'),
-                h('input', {
-                  type: 'text',
-                  placeholder: '대사, 배역명, 쪽수(예: 16쪽) 검색...',
-                  value: fullSearch,
-                  onChange: function (e) { setFullSearch(e.target.value); },
-                  style: { width: '100%', maxWidth: '280px' }
-                })
-              ),
-              h('div', { style: { maxHeight: '72vh', overflowY: 'auto', paddingRight: '4px' } },
-                fullGroups.length === 0
-                  ? h('div', { className: 'muted', style: { textAlign: 'center', padding: '32px' } }, '검색 결과가 없습니다.')
-                  : fullGroups.map(function (g) {
-                      return h('div', { key: g.page },
-                        h('div', { className: 'full-page-header' },
-                          h('strong', { style: { color: 'var(--accent)' } }, '원본 ' + g.page + '쪽'),
-                          h('div', { className: 'flex-row' },
-                            h('button', {
-                              className: 'btn-pill btn-accent',
-                              onClick: function () { setScriptPage(g.page); setViewMode('page'); }
-                            }, '이 쪽 대본 연습'),
-                            h('button', {
-                              className: 'btn-pill btn-primary',
-                              onClick: function () {
-                                setPageMode('single');
-                                setSinglePage(g.page);
-                                setCurrentIdx(0);
-                                setViewMode('slideshow');
-                              }
-                            }, '이 쪽 슬라이드쇼')
-                          )
-                        ),
-                        g.items.map(function (it) {
-                          if (it.type === 'direction') {
-                            return h('div', { key: it.id, className: 'script-dir' }, '* ' + it.text + ' *');
-                          }
-                          var isMine = it.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
-                          return h('div', { key: it.id, className: isMine ? 'full-mine' : 'script-line' },
-                            h('strong', { style: isMine ? { color: 'var(--accent)' } : undefined }, it.speakerLabel + ' : '),
-                            h('span', { style: { whiteSpace: 'pre-line' } }, renderFormattedText(it.text))
-                          );
-                        })
-                      );
-                    })
-              )
-            ),
-
-            // ==================== 4. 대본 편집 ====================
-            viewMode === 'edit' && h('section', { className: 'card', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
-              h('div', { className: 'flex-between' },
-                h('div', null,
-                  h('h2', { style: { margin: 0, fontSize: '17px', fontWeight: 900 } }, '대본 편집기'),
-                  h('div', { className: 'small muted' }, '형식: 배역명 : 대사 / 쪽수: 15쪽 / 지문: *지문*')
-                ),
-                h('div', { className: 'small', style: { fontWeight: 700, color: 'var(--accent)' } },
-                  '현재 파싱: ' + parsed.pages.length + '쪽 · ' + parsed.roles.length + '배역 · ' + parsed.dialogues.length + '대사'
-                )
-              ),
-              h('textarea', {
-                value: editorDraft,
-                onChange: function (e) { setEditorDraft(e.target.value); },
-                style: { width: '100%', minHeight: '52vh', fontFamily: 'monospace', lineHeight: 1.55 }
-              }),
-              h('div', { className: 'flex-between' },
-                h('button', {
-                  className: 'btn-soft',
-                  onClick: function () {
-                    setEditorDraft(DEFAULT_SCRIPT);
-                    showToast('원본 대본으로 복원했습니다. [적용하기]를 눌러 반영하세요.');
-                  }
-                }, '원본 대본으로 복원'),
-                h('button', {
-                  className: 'btn-accent',
-                  onClick: function () {
-                    setScriptText(editorDraft);
-                    setCurrentIdx(0);
-                    setViewMode('slideshow');
-                    showToast('수정한 대본이 반영되었습니다.');
-                  }
-                }, '적용하기')
-              )
-            )
-          ),
-
-          // 주변 문맥 모달
-          contextOpen && currentSlide && h('div', { className: 'modal-backdrop', onClick: function () { setContextOpen(false); } },
-            h('div', { className: 'modal-box', onClick: function (e) { e.stopPropagation(); } },
-              h('div', { className: 'modal-head' },
-                h('span', null, '주변 대본 문맥 (' + currentSlide.page + '쪽 부근)'),
-                h('button', { className: 'btn-pill btn-soft', onClick: function () { setContextOpen(false); } }, '닫기 ✕')
-              ),
-              h('div', { className: 'modal-body' },
-                contextItems.map(function (it) {
-                  if (it.type === 'direction') return h('div', { key: it.id, className: 'script-dir' }, '* ' + it.text + ' *');
-                  var isCur = it.id === currentSlide.id;
-                  return h('div', { key: it.id, className: isCur ? 'full-mine' : 'script-line' },
-                    h('span', { className: 'role-badge', style: roleBadgeStyle(it.speakers[0]) }, it.speakerLabel),
-                    ' ',
-                    h('span', { style: { whiteSpace: 'pre-line' } }, renderFormattedText(it.text))
-                  );
-                })
-              )
-            )
-          ),
-
-          // 클립보드 차단 시 공유 URL 수동 복사 모달
-          shareModalUrl && h('div', { className: 'modal-backdrop', onClick: function () { setShareModalUrl(null); } },
-            h('div', { className: 'modal-box', onClick: function (e) { e.stopPropagation(); } },
-              h('div', { className: 'modal-head' },
-                h('span', null, '공유 URL 복사'),
-                h('button', { className: 'btn-pill btn-soft', onClick: function () { setShareModalUrl(null); } }, '닫기 ✕')
-              ),
-              h('div', { className: 'modal-body' },
-                h('div', { className: 'small muted' }, '아래 주소를 길게 눌러 복사한 뒤 단원들에게 전달하세요.'),
-                h('textarea', {
-                  readOnly: true,
-                  value: shareModalUrl,
-                  onFocus: function (e) { e.target.select(); },
-                  style: { width: '100%', minHeight: '90px', fontSize: '12px' }
-                })
-              )
-            )
-          ),
-
-          // 토스트 알림
-          toast && h('div', { className: 'toast' }, toast)
-        );
+      // =========================================================================
+      // 10. URL 해시 자동 복원 및 즉시 부팅
+      // =========================================================================
+      function restoreFromHash() {
+        var hash = window.location.hash || '';
+        var enc = null;
+        if (hash.indexOf('#s=') === 0) enc = hash.slice(3);
+        else if (hash.indexOf('#script=') === 0) enc = hash.slice(8);
+        if (!enc) return;
+        var data = decodeBase64Url(enc);
+        if (!data) return;
+        if (data.s) {
+          state.scriptText = data.s;
+          state.editorDraft = data.s;
+          parsed = parseScript(state.scriptText);
+        }
+        if (Array.isArray(data.r) && data.r.length > 0) state.selectedRoles = data.r;
+        if (data.df) state.dualFilter = data.df;
+        if (data.vm && ['slideshow', 'page', 'full', 'edit'].indexOf(data.vm) !== -1) state.viewMode = data.vm;
+        if (data.vp) state.scriptPage = data.vp;
+        if (data.pm) state.pageMode = data.pm;
+        if (data.sp) state.singlePage = data.sp;
+        if (data.rs) state.rangeStart = data.rs;
+        if (data.re) state.rangeEnd = data.re;
+        if (data.cc === 1 || data.cc === 2) state.cueCount = data.cc;
+        if (data.sm) state.speedMode = data.sm;
+        if (data.as) state.autoSpeed = data.as;
+        if (data.ms) state.manualSec = data.ms;
+        if (typeof data.hm === 'boolean') state.hideMyLine = data.hm;
+        if (data.rt && ['80', '90', 'manual'].indexOf(data.rt) !== -1) state.revealTiming = data.rt;
+        if (data.th) state.theme = data.th;
+        if (data.fs) state.fontSize = data.fs;
+        showToast('공유된 리허설 설정을 불러왔습니다.');
       }
 
-      var rootEl = document.getElementById('root');
-      if (ReactDOM.createRoot) {
-        ReactDOM.createRoot(rootEl).render(h(ErrorBoundary, null, h(App)));
-      } else {
-        ReactDOM.render(h(ErrorBoundary, null, h(App)), rootEl);
-      }
-    }
-
-    bootReactAndMount();
+      restoreFromHash();
+      render();
+    })();
   </script>
 </body>
 </html>
