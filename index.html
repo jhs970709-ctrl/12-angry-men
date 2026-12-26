@@ -1,4 +1,4 @@
-```html
+html
 <!DOCTYPE html>
 <html lang="ko" data-theme="dark" data-font="md">
 <head>
@@ -434,6 +434,53 @@
       background: linear-gradient(135deg, var(--bg-card), var(--bg-subtle));
       cursor: pointer; text-align: left;
     }
+    .reaction-slide-box {
+      border: 2px solid var(--reaction-border); border-radius: var(--radius-md);
+      padding: 18px 20px; min-height: 164px;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 12px;
+      background: linear-gradient(135deg, var(--reaction-bg), var(--bg-card));
+      text-align: left;
+    }
+    .trigger-line-box {
+      font-size: calc(var(--font-body) + 1.5px);
+      line-height: 1.55;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+    .reaction-cue-highlight {
+      border: 1.5px solid var(--reaction-border);
+      border-left: 5px solid var(--reaction-border);
+      background: var(--reaction-bg);
+      color: var(--reaction-text);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .reaction-cue-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      opacity: 0.92;
+    }
+    .reaction-cue-text {
+      font-size: calc(var(--font-my) * 0.85);
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .my-role-check-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 900; font-size: 11.5px;
+      padding: 3px 9px; border-radius: 999px;
+    }
     .my-line-text { font-size: var(--font-my); font-weight: 800; line-height: 1.5; white-space: pre-line; word-break: keep-all; text-align: left; }
     .hidden-line-mask {
       min-height: 102px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-md);
@@ -524,6 +571,56 @@
     }
 
     .error-box {
+      max-width: 560px; margin: 40px auto; padding: 20px;
+      background: var(--bg-card); border: 1px solid var(--danger);
+      border-radius: var(--radius-md); text-align: left;
+    }
+    .muted { color: var(--text-muted); }
+    .small { font-size: 12px; }
+    .my-script-card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin: 6px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+    .my-script-card.passed { border-left-color: var(--success); }
+    .answer-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-weight: 700;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+    .write-row { display: flex; gap: 8px; align-items: stretch; }
+    .write-row textarea { flex: 1; min-height: 64px; resize: vertical; }
+    .pass-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: var(--success-soft); color: var(--success-text);
+      border: 1px solid var(--success);
+    }
+    .fail-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: var(--danger-soft); color: var(--danger-text);
+      border: 1px solid var(--danger);
+    }
+    .grade-feedback {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+    }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .flex-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .hidden { display: none !important; }
@@ -535,7 +632,7 @@
       .slide-card { padding: 0; }
       .slide-meta { padding: 8px 10px; gap: 5px; }
       .slide-body { padding: 10px; gap: 10px; }
-      .my-line-box { padding: 14px 14px; min-height: 148px; }
+      .my-line-box, .reaction-slide-box { padding: 14px 14px; min-height: 148px; }
       .nav-tab { font-size: 11.5px; padding: 7px 2px; }
       .playback-grid button { font-size: 12.5px; padding: 8px 4px; }
       .write-row { flex-direction: column; }
@@ -743,10 +840,48 @@
           .trim();
       }
 
+      function extractReactionTags(item) {
+        if (!item) return [];
+        if (item.type === 'reaction') return [item.text];
+        var res = [];
+        var re = /\[\[([^\]]+)\]\]/g;
+        var m;
+        while ((m = re.exec(String(item.text || ''))) !== null) {
+          var t = m[1].trim();
+          if (t) res.push(t);
+        }
+        return res;
+      }
+
+      function hasReactionMarker(item) {
+        return extractReactionTags(item).length > 0;
+      }
+
+      function mentionsMyRole(reactionTexts, selectedRoles) {
+        if (!reactionTexts || reactionTexts.length === 0) return false;
+        var joined = reactionTexts.join(' ');
+        if (/전원|모두|각자|다른\s*번호들|번호들|다\s*같이|다들|배심원들|웅성/.test(joined)) return true;
+        for (var i = 0; i < selectedRoles.length; i++) {
+          var role = selectedRoles[i];
+          if (role === '배심원장' && /배심원장|1번/.test(joined)) return true;
+          var nm = role.match(/^(\d+)번 배심원$/);
+          if (nm) {
+            var num = nm[1];
+            var re = new RegExp('(^|[^0-9])' + num + '(번|[^0-9]|$)');
+            if (re.test(joined)) return true;
+          }
+        }
+        return false;
+      }
+
+      function stripReactionTags(text) {
+        return String(text || '').replace(/\s*\[\[[^\]]+\]\]\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+      }
+
       function normalizeForCompare(str) {
         return getSpokenText(str)
-          .toLowerCase()
-          .replace(/[\s.,?!'"“”‘’~…·\-()\[\]{}:;/\\`@#$%^&*+=|<>]/g, '');
+          .replace(/[\s.,?!~…'"“”‘’()\[\]{}<>:;·\-_/\\]+/g, '')
+          .toLowerCase();
       }
 
       function calcMatchRate(targetRaw, userInput) {
@@ -1024,6 +1159,7 @@
         bookmarkOnly: false,
         ttsEnabled: false,
         showReactions: true,
+        includeAllReactions: false,
         castOpen: false,
         contextOpen: false,
         searchOpen: false,
@@ -1071,13 +1207,59 @@
         var allMyDialogues = activeRoles.length === 0 ? [] : parsed.dialogues.filter(function (d) {
           return d.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
         });
-        var myPagesMap = {};
+        var myDialoguePagesMap = {};
         for (var i = 0; i < allMyDialogues.length; i++) {
-          var p = allMyDialogues[i].page;
-          if (p != null) myPagesMap[p] = (myPagesMap[p] || 0) + 1;
+          var p0 = allMyDialogues[i].page;
+          if (p0 != null) myDialoguePagesMap[p0] = (myDialoguePagesMap[p0] || 0) + 1;
+        }
+        var myDialoguePageList = Object.keys(myDialoguePagesMap).map(Number).sort(function (a, b) { return a - b; });
+
+        var pageReactionMap = {};
+        var allReactionItems = [];
+        for (var rIdx = 0; rIdx < parsed.items.length; rIdx++) {
+          var rit = parsed.items[rIdx];
+          if (hasReactionMarker(rit)) {
+            if (rit.page != null) pageReactionMap[rit.page] = (pageReactionMap[rit.page] || 0) + 1;
+            var isMineDlg = rit.type === 'dialogue' && rit.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
+            if (!isMineDlg) allReactionItems.push(rit);
+          }
+        }
+
+        var allCandidateSlides = [];
+        if (!state.includeAllReactions) {
+          allCandidateSlides = allMyDialogues.map(function (d) {
+            return Object.assign({}, d, { isReactionSlide: false });
+          });
+        } else {
+          for (var aIdx = 0; aIdx < parsed.items.length; aIdx++) {
+            var ait = parsed.items[aIdx];
+            var isMine = ait.type === 'dialogue' && ait.speakers.some(function (sp) { return activeRoles.indexOf(sp) !== -1; });
+            if (isMine) {
+              allCandidateSlides.push(Object.assign({}, ait, { isReactionSlide: false }));
+            } else if (hasReactionMarker(ait)) {
+              allCandidateSlides.push(Object.assign({}, ait, { isReactionSlide: true }));
+            }
+          }
+        }
+
+        var myPagesMap = {};
+        for (var mIdx = 0; mIdx < allCandidateSlides.length; mIdx++) {
+          var mp = allCandidateSlides[mIdx].page;
+          if (mp != null) myPagesMap[mp] = (myPagesMap[mp] || 0) + 1;
         }
         var myPageList = Object.keys(myPagesMap).map(Number).sort(function (a, b) { return a - b; });
-        var slides = allMyDialogues.filter(function (d) {
+
+        var extraReactionCount = allReactionItems.filter(function (d) {
+          if (state.pageMode === 'single') return d.page === state.singlePage;
+          if (state.pageMode === 'range') {
+            var lo = Math.min(state.rangeStart, state.rangeEnd);
+            var hi = Math.max(state.rangeStart, state.rangeEnd);
+            return d.page >= lo && d.page <= hi;
+          }
+          return true;
+        }).length;
+
+        var slides = allCandidateSlides.filter(function (d) {
           if (state.bookmarkOnly && state.bookmarks.indexOf(d.id) === -1) return false;
           if (state.pageMode === 'single') return d.page === state.singlePage;
           if (state.pageMode === 'range') {
@@ -1092,10 +1274,20 @@
 
         var cues = [], dirs = [];
         if (currentSlide) {
-          var dIdx = currentSlide.dialogueIndex;
-          if (state.cueCount === 2 && dIdx >= 2) cues.push(parsed.dialogues[dIdx - 2]);
-          if (dIdx >= 1) cues.push(parsed.dialogues[dIdx - 1]);
-          var prevItemIdx = dIdx >= 1 ? parsed.dialogues[dIdx - 1].itemIndex : -1;
+          var prevDlgIdx = -1;
+          if (currentSlide.type === 'dialogue') {
+            prevDlgIdx = currentSlide.dialogueIndex - 1;
+          } else {
+            for (var k = currentSlide.itemIndex - 1; k >= 0; k--) {
+              if (parsed.items[k].type === 'dialogue') {
+                prevDlgIdx = parsed.items[k].dialogueIndex;
+                break;
+              }
+            }
+          }
+          if (state.cueCount === 2 && prevDlgIdx >= 1) cues.push(parsed.dialogues[prevDlgIdx - 1]);
+          if (prevDlgIdx >= 0) cues.push(parsed.dialogues[prevDlgIdx]);
+          var prevItemIdx = prevDlgIdx >= 0 ? parsed.dialogues[prevDlgIdx].itemIndex : -1;
           for (var j = prevItemIdx + 1; j < currentSlide.itemIndex; j++) {
             var between = parsed.items[j];
             if (between && (between.type === 'direction' || between.type === 'reaction')) {
@@ -1111,21 +1303,25 @@
             baseDur = state.manualSec;
           } else {
             var prof = SPEED_PROFILES[state.autoSpeed] || SPEED_PROFILES.medium;
-            var myLen = getSpokenText(currentSlide.text).length;
+            var mainLen = getSpokenText(currentSlide.text).length;
+            if (currentSlide.isReactionSlide) {
+              var rTags = extractReactionTags(currentSlide);
+              mainLen += rTags.join(' ').length;
+            }
             var cueLen = 0;
             for (var c = 0; c < cues.length; c++) cueLen += getSpokenText(cues[c].text).length;
             var cueBonus = Math.min(prof.cueMax, cueLen * prof.cuePerChar);
-            var rawDur = prof.base + myLen * prof.perChar + cueBonus;
+            var rawDur = prof.base + mainLen * prof.perChar + cueBonus;
             baseDur = Math.max(prof.min, Math.min(prof.max, rawDur));
           }
-          if (state.hideMyLine && state.revealTiming !== 'manual') {
+          if (state.hideMyLine && !currentSlide.isReactionSlide && state.revealTiming !== 'manual') {
             baseDur += 1.5;
           }
           slideDuration = Math.round(baseDur * 10) / 10;
         }
 
         var revealAtSec = null;
-        if (state.hideMyLine && state.revealTiming !== 'manual') {
+        if (state.hideMyLine && currentSlide && !currentSlide.isReactionSlide && state.revealTiming !== 'manual') {
           if (state.revealTiming === '90') {
             revealAtSec = Math.max(1.0, Math.min(slideDuration * 0.90, slideDuration - 1.2));
           } else {
@@ -1135,7 +1331,11 @@
 
         return {
           activeRoles: activeRoles,
-          allMyDialogues: allMyDialogues,
+          allMyDialogues: allCandidateSlides,
+          myDialoguePagesMap: myDialoguePagesMap,
+          myDialoguePageList: myDialoguePageList,
+          pageReactionMap: pageReactionMap,
+          extraReactionCount: extraReactionCount,
           myPagesMap: myPagesMap,
           myPageList: myPageList,
           slides: slides,
@@ -1165,13 +1365,18 @@
         try {
           if (!('speechSynthesis' in window)) return;
           window.speechSynthesis.cancel();
-          var cue = derived.cues[derived.cues.length - 1];
-          if (!cue) return;
-          var cueMine = cue.speakers.some(function (sp) { return state.selectedRoles.indexOf(sp) !== -1; });
-          if (cueMine) return;
-          var txt = getSpokenText(cue.text);
-          if (!txt) return;
-          var u = new SpeechSynthesisUtterance(txt);
+          var targetText = '';
+          if (derived.currentSlide.isReactionSlide && derived.currentSlide.type === 'dialogue') {
+            targetText = getSpokenText(derived.currentSlide.text);
+          } else {
+            var cue = derived.cues[derived.cues.length - 1];
+            if (!cue) return;
+            var cueMine = cue.speakers.some(function (sp) { return state.selectedRoles.indexOf(sp) !== -1; });
+            if (cueMine) return;
+            targetText = getSpokenText(cue.text);
+          }
+          if (!targetText) return;
+          var u = new SpeechSynthesisUtterance(targetText);
           u.lang = 'ko-KR';
           u.rate = state.autoSpeed === 'fast' ? 1.15 : state.autoSpeed === 'slow' ? 0.9 : 1.0;
           window.speechSynthesis.speak(u);
@@ -1203,7 +1408,7 @@
           var rl = document.getElementById('remain-label');
           if (rl) rl.textContent = '다음까지 ' + left.toFixed(1) + '초';
 
-          if (state.hideMyLine && !state.isRevealed && derived.revealAtSec !== null) {
+          if (state.hideMyLine && !derived.currentSlide.isReactionSlide && !state.isRevealed && derived.revealAtSec !== null) {
             var revLeft = Math.max(0, derived.revealAtSec - elapsed / 1000);
             var rc = document.getElementById('reveal-countdown');
             if (rc) rc.textContent = '정답 공개까지 ' + revLeft.toFixed(1) + '초 · 클릭 또는 Enter / R 키로 즉시 보기';
@@ -1252,7 +1457,7 @@
 
         var immCue = d.cues[d.cues.length - 1] || null;
         var consecLabel = '';
-        if (immCue) {
+        if (immCue && !cur.isReactionSlide) {
           var cueMine = immCue.speakers.some(function (sp) { return state.selectedRoles.indexOf(sp) !== -1; });
           if (cueMine) {
             consecLabel = immCue.speakerLabel === cur.speakerLabel ? '연속 대사 · 동일 배역' : '연속 대사 · 내 다른 배역';
@@ -1264,48 +1469,107 @@
         }).join('');
 
         var isBookmarked = state.bookmarks.indexOf(cur.id) !== -1;
-        var markerHtml = (state.hideMyLine && d.revealAtSec !== null)
+        var markerHtml = (state.hideMyLine && !cur.isReactionSlide && d.revealAtSec !== null)
           ? '<div class="gauge-marker" style="left:' + Math.max(0, Math.min(100, (1 - d.revealAtSec / d.slideDuration) * 100)) + '%;" title="정답 공개 시점"></div>'
           : '';
 
-        var cuesHtml = d.cues.length === 0
-          ? '<div class="cue-box muted" style="font-style:italic;">첫 대사입니다.</div>'
-          : d.cues.map(function (cue, idx) {
-              var isImm = idx === d.cues.length - 1;
-              var label = (state.cueCount === 2 && !isImm ? '전전 대사' : '직전 대사') + ' · ' + cue.page + '쪽';
-              return '<div class="cue-box' + (!isImm ? ' prev2' : '') + '">' +
-                '<div class="flex-row" style="margin-bottom:4px;">' +
-                roleBadgeHtml(cue.speakers[0]) +
-                '<span class="small muted">' + escHtml(label) + '</span>' +
-                '</div>' +
-                '<div style="white-space:pre-line;">' + formatDialogueHtml(cue.text) + '</div>' +
-                '</div>';
-            }).join('');
+        var cuesHtml = '';
+        if (d.cues.length === 0) {
+          cuesHtml = '<div class="cue-box muted small">첫 대사입니다.</div>';
+        } else {
+          cuesHtml = d.cues.map(function (c, idx) {
+            var isPrev2 = d.cues.length === 2 && idx === 0;
+            var labelText = isPrev2 ? '전전 대사' : '직전 대사';
+            return '<div class="cue-box' + (isPrev2 ? ' prev2' : '') + '">' +
+              '<div class="flex-between" style="margin-bottom:4px;">' +
+                roleBadgeHtml(c.speakers[0]) +
+                '<span class="small muted">' + labelText + ' · ' + c.page + '쪽</span>' +
+              '</div>' +
+              '<div style="white-space:pre-line;word-break:keep-all;">' + formatDialogueHtml(c.text) + '</div>' +
+            '</div>';
+          }).join('');
+        }
 
-        var dirsHtml = d.dirs.map(function (dir) {
-          if (dir.type === 'reaction') {
-            return state.showReactions
-              ? '<div class="reaction-box"><span>🔵</span><span>' + escHtml(dir.text) + '</span></div>'
-              : '';
+        var dirsHtml = '';
+        if (d.dirs.length > 0) {
+          dirsHtml = d.dirs.map(function (dir) {
+            if (dir.type === 'reaction') {
+              return state.showReactions
+                ? '<div class="reaction-box"><span>🔵</span><span>' + escHtml(dir.text) + '</span></div>'
+                : '';
+            }
+            return '<div class="dir-box">' + formatDirectionHtml(dir.text) + '</div>';
+          }).join('');
+        }
+
+        var mainBoxHtml = '';
+        if (cur.isReactionSlide) {
+          var rTags = extractReactionTags(cur);
+          var isMyCheck = mentionsMyRole(rTags, state.selectedRoles);
+          var headerBadges = '';
+          if (cur.type === 'dialogue') {
+            headerBadges = roleBadgeHtml(cur.speakers[0]) +
+              '<span class="role-badge" style="background:var(--reaction-bg);color:var(--reaction-text);border-color:var(--reaction-border);">🔵 타 배역 대사 중 반응·동작</span>';
+          } else {
+            headerBadges = '<span class="role-badge" style="background:var(--reaction-bg);color:var(--reaction-text);border-color:var(--reaction-border);">🔵 단체 반응·동작 큐</span>';
           }
-          return '<div class="dir-box">' + formatDirectionHtml(dir.text) + '</div>';
-        }).join('');
+          if (isMyCheck) {
+            headerBadges += '<span class="my-role-check-badge">⚡ 내 배역 체크</span>';
+          }
 
-        var myBadges = cur.speakers.map(function (sp) { return roleBadgeHtml(sp, '🎤'); }).join(' ');
+          var triggerHtml = '';
+          if (cur.type === 'dialogue') {
+            var cleanTrigger = stripReactionTags(cur.text);
+            if (cleanTrigger) {
+              triggerHtml = '<div class="trigger-line-box">' + formatDialogueHtml(cleanTrigger) + '</div>';
+            }
+          } else if (cur.type === 'direction') {
+            var cleanDir = stripReactionTags(cur.text).replace(/\*/g, '').trim();
+            if (cleanDir) {
+              triggerHtml = '<div class="dir-box">* ' + escHtml(cleanDir) + ' *</div>';
+            }
+          }
 
-        var myContentHtml;
-        if (state.hideMyLine && !state.isRevealed) {
-          var subMsg = (state.revealTiming !== 'manual' && state.isPlaying && d.revealAtSec !== null)
-            ? '정답 공개까지 ' + Math.max(0, d.revealAtSec - (d.slideDuration - state.remainingSec)).toFixed(1) + '초 · 클릭 또는 Enter / R 키로 즉시 보기'
-            : '클릭 또는 Enter / R 키를 눌러 정답을 확인하세요';
-          myContentHtml =
-            '<div class="hidden-line-mask">' +
-            '<div class="hidden-line-icon" aria-hidden="true">🙈</div>' +
-            '<div class="hidden-line-title">대사가 가려져 있습니다</div>' +
-            '<div class="hidden-line-sub" id="reveal-countdown">' + escHtml(subMsg) + '</div>' +
+          var reactionLinesHtml = rTags.map(function (rt) {
+            return '<div class="reaction-cue-text">• ' + escHtml(rt) + '</div>';
+          }).join('');
+
+          mainBoxHtml =
+            '<div class="reaction-slide-box">' +
+              '<div class="flex-row">' + headerBadges + '</div>' +
+              triggerHtml +
+              '<div class="reaction-cue-highlight">' +
+                '<div class="reaction-cue-title">🔵 수행할 반응·동작</div>' +
+                reactionLinesHtml +
+              '</div>' +
             '</div>';
         } else {
-          myContentHtml = '<div class="my-line-text">' + formatDialogueHtml(cur.text) + '</div>';
+          var myBadges = cur.speakers.map(function (sp) { return roleBadgeHtml(sp, '🎤'); }).join(' ');
+          var myContentHtml;
+          if (state.hideMyLine && !state.isRevealed) {
+            var subMsg = (state.revealTiming !== 'manual' && state.isPlaying && d.revealAtSec !== null)
+              ? '정답 공개까지 ' + Math.max(0, d.revealAtSec - (d.slideDuration - state.remainingSec)).toFixed(1) + '초 · 클릭 또는 Enter / R 키로 즉시 보기'
+              : '클릭 또는 Enter / R 키를 눌러 정답을 확인하세요';
+            myContentHtml =
+              '<div class="hidden-line-mask">' +
+              '<div class="hidden-line-icon" aria-hidden="true">🙈</div>' +
+              '<div class="hidden-line-title">대사가 가려져 있습니다</div>' +
+              '<div class="hidden-line-sub" id="reveal-countdown">' + escHtml(subMsg) + '</div>' +
+              '</div>';
+          } else {
+            myContentHtml = '<div class="my-line-text">' + formatDialogueHtml(cur.text) + '</div>';
+          }
+          mainBoxHtml =
+            '<div class="my-line-box" data-action="toggle-reveal">' +
+              '<div class="flex-between" style="margin-bottom:12px;">' +
+                '<div class="flex-row">' +
+                  myBadges +
+                  (cur.speakers.length > 1 ? '<span class="small" style="color:var(--accent);font-weight:700;">(동시 대사)</span>' : '') +
+                '</div>' +
+                (state.hideMyLine ? '<span class="small muted">' + (state.isRevealed ? '탭하여 다시 가리기' : '탭하여 확인') + '</span>' : '') +
+              '</div>' +
+              myContentHtml +
+            '</div>';
         }
 
         return '<section class="card slide-card">' +
@@ -1332,16 +1596,7 @@
               cuesHtml +
               dirsHtml +
             '</div>' +
-            '<div class="my-line-box" data-action="toggle-reveal">' +
-              '<div class="flex-between" style="margin-bottom:12px;">' +
-                '<div class="flex-row">' +
-                  myBadges +
-                  (cur.speakers.length > 1 ? '<span class="small" style="color:var(--accent);font-weight:700;">(동시 대사)</span>' : '') +
-                '</div>' +
-                (state.hideMyLine ? '<span class="small muted">' + (state.isRevealed ? '탭하여 다시 가리기' : '탭하여 확인') + '</span>' : '') +
-              '</div>' +
-              myContentHtml +
-            '</div>' +
+            mainBoxHtml +
           '</div>' +
         '</section>';
       }
@@ -1397,7 +1652,10 @@
 
       function buildSlideshowViewHtml(d) {
         var singleOpts = parsed.pages.map(function (p) {
-          return '<option value="' + p + '"' + (p === state.singlePage ? ' selected' : '') + '>' + p + '쪽 (내 대사 ' + (d.myPagesMap[p] || 0) + ')</option>';
+          var labelCnt = state.includeAllReactions
+            ? '총 ' + (d.myPagesMap[p] || 0)
+            : '내 대사 ' + (d.myPagesMap[p] || 0);
+          return '<option value="' + p + '"' + (p === state.singlePage ? ' selected' : '') + '>' + p + '쪽 (' + labelCnt + ')</option>';
         }).join('');
         var rangeStartOpts = parsed.pages.map(function (p) {
           return '<option value="' + p + '"' + (p === state.rangeStart ? ' selected' : '') + '>' + p + '쪽</option>';
@@ -1430,6 +1688,7 @@
                 '<button class="' + (state.hideMyLine ? 'btn-danger' : 'btn-soft') + '" data-action="toggle-hide">' + (state.hideMyLine ? '🙈 가리기 ON' : '👁️ 내 대사 가리기') + '</button>' +
                 '<button class="' + (state.bookmarkOnly ? 'btn-accent' : 'btn-soft') + '" data-action="toggle-bm-only">⭐ 북마크 (' + state.bookmarks.length + ')</button>' +
                 '<button class="' + (state.ttsEnabled ? 'btn-primary' : 'btn-soft') + '" data-action="toggle-tts">' + (state.ttsEnabled ? '🔊 음성 ON' : '🔇 음성') + '</button>' +
+                '<button class="' + (state.includeAllReactions ? 'btn-primary' : 'btn-soft') + '" data-action="toggle-include-reactions">🔵 반응·동작 모두 포함' + (d.extraReactionCount > 0 ? ' (+' + d.extraReactionCount + ')' : '') + '</button>' +
               '</div>' +
             '</div>' +
             '<div class="legend-bar">' +
@@ -1492,11 +1751,12 @@
           return it.type === 'dialogue' && it.speakers.some(function (sp) { return d.activeRoles.indexOf(sp) !== -1; });
         });
         var passedCnt = myLines.filter(function (l) { return state.records[l.id] && state.records[l.id].passed; }).length;
-        var navPages = state.onlyMyPages && d.myPageList.length > 0 ? d.myPageList : parsed.pages;
+        var activePageList = state.includeAllReactions ? d.myPageList : d.myDialoguePageList;
+        var navPages = state.onlyMyPages && activePageList.length > 0 ? activePageList : parsed.pages;
         var allRevealed = myLines.length > 0 && myLines.every(function (l) { return state.revealedIds[l.id]; });
 
         var pageOpts = parsed.pages.map(function (p) {
-          return '<option value="' + p + '"' + (p === state.scriptPage ? ' selected' : '') + '>원본 ' + p + '쪽 (내 대사 ' + (d.myPagesMap[p] || 0) + ')</option>';
+          return '<option value="' + p + '"' + (p === state.scriptPage ? ' selected' : '') + '>원본 ' + p + '쪽 (내 대사 ' + (d.myDialoguePagesMap[p] || 0) + ' · 반응 ' + (d.pageReactionMap[p] || 0) + ')</option>';
         }).join('');
 
         var bodyHtml = pageItems.length === 0
@@ -1560,7 +1820,7 @@
               '<div class="flex-row">' +
                 '<span class="' + (myLines.length > 0 && passedCnt === myLines.length ? 'pass-badge' : 'btn-pill') + '" style="border:1px solid var(--border);">이 쪽 통과 ' + passedCnt + ' / ' + myLines.length + '</span>' +
                 '<label class="flex-row small muted" style="cursor:pointer;">' +
-                  '<input type="checkbox" data-action="page-only-mine"' + (state.onlyMyPages ? ' checked' : '') + ' /> 내 대사 있는 쪽만 이동' +
+                  '<input type="checkbox" data-action="page-only-mine"' + (state.onlyMyPages ? ' checked' : '') + ' /> ' + (state.includeAllReactions ? '내 대사·반응 있는 쪽만 이동' : '내 대사 있는 쪽만 이동') +
                 '</label>' +
               '</div>' +
               '<div class="flex-row">' +
@@ -1657,13 +1917,13 @@
           var s = Math.max(0, d.currentSlide.itemIndex - 6);
           var e = Math.min(parsed.items.length, d.currentSlide.itemIndex + 7);
           var ctxItems = parsed.items.slice(s, e).map(function (it) {
+            var isCur = it.id === d.currentSlide.id;
             if (it.type === 'reaction') {
-              return state.showReactions
-                ? '<div class="reaction-box"><span>🔵</span><span>' + escHtml(it.text) + '</span></div>'
+              return (state.showReactions || isCur)
+                ? '<div class="' + (isCur ? 'full-mine' : 'reaction-box') + '"><span>🔵</span><span>' + escHtml(it.text) + '</span></div>'
                 : '';
             }
-            if (it.type === 'direction') return '<div class="script-dir">' + formatDirectionHtml(it.text) + '</div>';
-            var isCur = it.id === d.currentSlide.id;
+            if (it.type === 'direction') return '<div class="' + (isCur ? 'full-mine' : 'script-dir') + '">' + formatDirectionHtml(it.text) + '</div>';
             return '<div class="' + (isCur ? 'full-mine' : 'script-line') + '">' +
               roleBadgeHtml(it.speakers[0]) + ' <span style="white-space:pre-line;">' + formatDialogueHtml(it.text) + '</span>' +
               '</div>';
@@ -1679,21 +1939,28 @@
           var matches = [];
           for (var i = 0; i < d.slides.length; i++) {
             var sl = d.slides[i];
-            if (!q || sl.text.toLowerCase().indexOf(q) !== -1 || sl.speakerLabel.toLowerCase().indexOf(q) !== -1 || (sl.page + '쪽').indexOf(q) !== -1) {
+            var spLabel = sl.speakerLabel || '단체 반응·동작';
+            if (!q || sl.text.toLowerCase().indexOf(q) !== -1 || spLabel.toLowerCase().indexOf(q) !== -1 || (sl.page + '쪽').indexOf(q) !== -1) {
               matches.push({ slide: sl, idx: i });
               if (matches.length >= 60) break;
             }
           }
           var resHtml = matches.length === 0
-            ? '<div class="muted small" style="text-align:center;padding:20px;">일치하는 내 대사가 없습니다.</div>'
+            ? '<div class="muted small" style="text-align:center;padding:20px;">일치하는 대사/반응이 없습니다.</div>'
             : matches.map(function (m) {
+                var badgeHtml = m.slide.isReactionSlide
+                  ? '<span class="reaction-badge">🔵 ' + (m.slide.type === 'dialogue' ? escHtml(m.slide.speakers[0]) + ' · 반응' : '단체 반응·동작') + '</span>'
+                  : roleBadgeHtml(m.slide.speakers[0]);
+                var previewText = m.slide.isReactionSlide
+                  ? extractReactionTags(m.slide).join(' / ')
+                  : getSpokenText(m.slide.text);
                 return '<button class="search-item" data-action="search-jump" data-idx="' + m.idx + '">' +
                   '<div class="flex-row small">' +
                     '<span class="page-badge">' + m.slide.page + '쪽</span>' +
-                    roleBadgeHtml(m.slide.speakers[0]) +
+                    badgeHtml +
                     '<span class="muted">#' + (m.idx + 1) + '</span>' +
                   '</div>' +
-                  '<div class="small" style="white-space:normal;text-align:left;">' + escHtml(getSpokenText(m.slide.text).slice(0, 90)) + '</div>' +
+                  '<div class="small" style="white-space:normal;text-align:left;">' + escHtml(previewText.slice(0, 90)) + '</div>' +
                 '</button>';
               }).join('');
           html += '<div class="modal-backdrop" data-action="close-modals">' +
@@ -1810,6 +2077,7 @@
           hm: state.hideMyLine,
           rt: state.revealTiming,
           sr: state.showReactions,
+          ir: state.includeAllReactions ? 1 : 0,
           th: state.theme,
           fs: state.fontSize
         };
@@ -1915,6 +2183,15 @@
             case 'set-reveal-timing': state.revealTiming = val; state.isRevealed = false; render(); if (state.isPlaying) startTimerIfPlaying(); break;
             case 'toggle-bm-only': state.bookmarkOnly = !state.bookmarkOnly; state.currentIdx = 0; render(); break;
             case 'toggle-tts': state.ttsEnabled = !state.ttsEnabled; render(); break;
+            case 'toggle-include-reactions':
+              state.isPlaying = false; stopTimer();
+              state.includeAllReactions = !state.includeAllReactions;
+              if (state.includeAllReactions) state.showReactions = true;
+              state.currentIdx = 0;
+              state.isRevealed = false;
+              showToast(state.includeAllReactions ? '타 배역·단체 반응·동작 슬라이드를 모두 포함합니다.' : '내 배역 대사만 표시합니다.');
+              render();
+              break;
             case 'toggle-bookmark':
               if (state.bookmarks.indexOf(id) !== -1) state.bookmarks = state.bookmarks.filter(function (x) { return x !== id; });
               else state.bookmarks = state.bookmarks.concat([id]);
@@ -1963,7 +2240,8 @@
             case 'page-move':
               var delta = Number(target.getAttribute('data-delta'));
               var dp = getDerived();
-              var navP = state.onlyMyPages && dp.myPageList.length > 0 ? dp.myPageList : parsed.pages;
+              var activeP = state.includeAllReactions ? dp.myPageList : dp.myDialoguePageList;
+              var navP = state.onlyMyPages && activeP.length > 0 ? activeP : parsed.pages;
               if (navP.length > 0) {
                 var idxP = navP.indexOf(state.scriptPage);
                 if (idxP === -1) {
@@ -2184,6 +2462,8 @@
         if (typeof data.hm === 'boolean') state.hideMyLine = data.hm;
         if (data.rt && ['80', '90', 'manual'].indexOf(data.rt) !== -1) state.revealTiming = data.rt;
         if (typeof data.sr === 'boolean') state.showReactions = data.sr;
+        if (data.ir === 1 || data.ir === true) { state.includeAllReactions = true; state.showReactions = true; }
+        else if (data.ir === 0 || data.ir === false) { state.includeAllReactions = false; }
         if (data.th) state.theme = data.th;
         if (data.fs) state.fontSize = data.fs;
         showToast('공유된 리허설 설정을 불러왔습니다.');
@@ -3398,4 +3678,3 @@
 *배심원장과 다른 배심원들 상의, 소지품 등을 챙겨서 8번 배심원과 3번 배심원만 남겨두고 퇴장. 3번 배심원 자리에 남겨져 있다. 8번 배심원 자기 상의를 입고 3번 배심원의 상의를 갖다 준다. 3번 배심원 일어난다. 8번 배심원 그의 상의를 입혀준다. 3번 배심원 나간다. 8번 배심원 따라 나간다. 그러나 나가기 전에 잠깐 문가에 멈춰서서 빈 배심원실을 둘러본다. 칼은 그대로 테이블에 꽂혀있다. 8번 배심원 퇴장, 비가 그친다.*</script>
 </body>
 </html>
-```
