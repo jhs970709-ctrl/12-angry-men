@@ -492,6 +492,31 @@
     .hidden-line-sub { font-size: 12.5px; font-weight: 600; color: var(--accent); }
     .inline-dir { font-style: italic; font-weight: 400; font-size: 0.8em; color: var(--text-muted); margin: 0 3px; }
 
+    /* 다크 모드: 내 대사 메인 카드 및 반응 슬라이드 본문 순백색(#ffffff) 고정 */
+    html[data-theme="dark"] .my-line-box,
+    html[data-theme="dark"] .my-line-box .my-line-text,
+    html[data-theme="dark"] .my-line-box .inline-dir,
+    html[data-theme="dark"] .my-line-box .hidden-line-title,
+    html[data-theme="dark"] .reaction-slide-box .trigger-line-box,
+    html[data-theme="dark"] .reaction-slide-box .trigger-line-box .inline-dir {
+      color: #ffffff;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .my-line-box .role-badge,
+    html[data-theme="dark"] .reaction-slide-box .role-badge {
+      color: #ffffff !important;
+    }
+
+    /* 라이트 모드: 밝은 배경에서 내 대사 가독성 보호 */
+    html[data-theme="light"] .my-line-box,
+    html[data-theme="light"] .my-line-box .my-line-text,
+    html[data-theme="light"] .my-line-box .inline-dir,
+    html[data-theme="light"] .my-line-box .hidden-line-title,
+    html[data-theme="light"] .reaction-slide-box .trigger-line-box {
+      color: #0f172a;
+      opacity: 1;
+    }
+
     .progress-track { height: 8px; width: 100%; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
 
