@@ -445,6 +445,116 @@ html[data-theme="light"] .stage-svg-wrap { background: #f8fafc; }
 .dot-mine { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; border: 2px solid #fef3c7; vertical-align: middle; margin-right: 3px; }
 .dot-other { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; border: 2px solid #bae6fd; vertical-align: middle; margin-right: 3px; }
 
+/* Landscape Split Layout (Left: Dialogue / Script, Right: Stage Blocking Diagram) */
+.split-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.split-left, .split-right {
+  min-width: 0;
+}
+/* In portrait page-script view, show stage diagram above script lines as before */
+.split-layout.page-split .split-right {
+  order: -1;
+}
+.split-layout.page-split .split-right .stage-panel {
+  margin-top: 2px;
+}
+
+@media (orientation: landscape) and (min-width: 560px) {
+  .app-wrap {
+    max-width: 1440px;
+    padding: 8px 12px 36px;
+  }
+  .split-layout.has-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .split-layout.page-split.has-stage .split-right {
+    order: 0;
+  }
+  .split-layout.has-stage .split-right {
+    position: sticky;
+    top: 8px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .split-layout.has-stage .split-right .stage-panel {
+    margin-top: 0;
+  }
+  .split-layout.has-stage .stage-svg {
+    max-width: 100%;
+  }
+  /* Dedicated blocking tab in landscape: diagram left/center + info/controls nicely proportioned */
+  .blocking-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 12px;
+    align-items: start;
+  }
+}
+
+/* Compact optimization for smartphone landscape (short viewport height) */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 540px) {
+  .app-wrap {
+    padding: 5px 8px 24px;
+    gap: 6px;
+  }
+  .card {
+    padding: 8px 10px;
+  }
+  .split-layout.has-stage {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 10px;
+  }
+  .my-line-box {
+    min-height: 92px;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .cue-card {
+    padding: 7px 10px;
+    margin-bottom: 5px;
+  }
+  .stage-panel-head {
+    padding: 5px 9px;
+  }
+  .stage-panel-title {
+    font-size: 12px;
+  }
+  .stage-panel-body {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .stage-svg-wrap {
+    padding: 4px;
+  }
+  .stage-svg {
+    max-height: 56vh;
+    width: auto;
+    max-width: 100%;
+  }
+  .stage-caption {
+    font-size: 11.5px;
+    line-height: 1.38;
+  }
+  .stage-legend {
+    font-size: 10.5px;
+    gap: 8px;
+  }
+  .play-btn {
+    min-height: 34px;
+    font-size: 12px;
+  }
+}
+
 /* Page Script View */
 .script-line {
   padding: 8px 10px;
@@ -2844,6 +2954,11 @@ window.addEventListener('error', function(e) {
       }
       html.push('  <div class="slide-progress-track"><div id="prog-fill" class="slide-progress-fill" style="width:' + fillPct.toFixed(1) + '%"></div>' + markerHtml + '</div>');
 
+      var ssStageHtml = buildStagePanelHtml(cur.item.page, true);
+      var ssSplitOn = state.showStage && !state.stageCollapsed && !!ssStageHtml;
+      html.push('  <div class="split-layout' + (ssSplitOn ? ' has-stage' : '') + '">');
+      html.push('    <div class="split-left">');
+
       // Cue lines
       var cueInfo = getCueData(cur.itemIdx);
       html.push('  <div class="cue-label">직전 대사 (CUE LINE)</div>');
@@ -2924,8 +3039,12 @@ window.addEventListener('error', function(e) {
         html.push('  </div>');
       }
 
-      // Stage blocking diagram panel below slide
-      html.push(buildStagePanelHtml(cur.item.page, true));
+      html.push('    </div>');
+      // Stage blocking diagram panel (right side in landscape, below in portrait)
+      if (ssStageHtml) {
+        html.push('    <div class="split-right">' + ssStageHtml + '</div>');
+      }
+      html.push('  </div>');
     }
     html.push('</div>');
 
@@ -3044,10 +3163,10 @@ window.addEventListener('error', function(e) {
     html.push('    <button class="btn btn-sm btn-danger" data-act="pv-reset">이 쪽 초기화</button>');
     html.push('  </div>');
 
-    // Inline Stage Blocking Diagram for this page
-    html.push(buildStagePanelHtml(pno, false));
-
-    html.push('  <div style="margin-top:10px;">');
+    var pvStageHtml = buildStagePanelHtml(pno, true);
+    var pvSplitOn = state.showStage && !state.stageCollapsed && !!pvStageHtml;
+    html.push('  <div class="split-layout page-split' + (pvSplitOn ? ' has-stage' : '') + '" style="margin-top:8px;">');
+    html.push('    <div class="split-left">');
     for (var j = 0; j < pageItems.length; j++) {
       var item = pageItems[j];
       if (item.type === 'reaction') {
@@ -3088,6 +3207,10 @@ window.addEventListener('error', function(e) {
         }
         html.push('    </div>');
       }
+    }
+    html.push('    </div>');
+    if (pvStageHtml) {
+      html.push('    <div class="split-right">' + pvStageHtml + '</div>');
     }
     html.push('  </div>');
 
@@ -3137,10 +3260,12 @@ window.addEventListener('error', function(e) {
     html.push('      <div class="stage-panel-title">원본 ' + cur.page + '쪽 · ' + escHtml(cur.title) + '</div>');
     html.push('      <button class="btn btn-sm" data-act="zoom-diag" data-val="' + cur.id + '">🔍 크게 보기</button>');
     html.push('    </div>');
-    html.push('    <div class="stage-panel-body">');
+    html.push('    <div class="stage-panel-body blocking-split">');
     html.push('      <div class="stage-svg-wrap" data-act="zoom-diag" data-val="' + cur.id + '">' + buildStageSvg(cur, active, isLight) + '</div>');
-    html.push('      <div class="stage-caption">' + escHtml(cur.caption) + '</div>');
-    html.push('      <div class="stage-legend"><span><i class="dot-mine"></i>내 배역 (' + escHtml(active.map(roleToNum).join(', ')) + '번)</span><span><i class="dot-other"></i>타 배역 · 이동 동선</span></div>');
+    html.push('      <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">');
+    html.push('        <div class="stage-caption">' + escHtml(cur.caption) + '</div>');
+    html.push('        <div class="stage-legend"><span><i class="dot-mine"></i>내 배역 (' + escHtml(active.map(roleToNum).join(', ')) + '번)</span><span><i class="dot-other"></i>타 배역 · 이동 동선</span></div>');
+    html.push('      </div>');
     html.push('    </div>');
     html.push('  </div>');
 
